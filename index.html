@@ -431,6 +431,46 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
 .btn-fila:hover{color:var(--primario-darken-1); text-decoration:underline}
 .btn-fila[aria-pressed="true"]{color:var(--primario-darken-1)}
 .ges-combo-lista small,.btn-fila + small{color:var(--gris-60)}
+/* Periodo de Gestión de Bienes: calendario de meses con deslizador doble. */
+.ges-fechas{display:contents}
+.ges-fechas[hidden]{display:none}
+.gf-pista{position:relative; flex:1; height:1.25rem}
+.gf-pista::before,.gf-relleno{content:''; position:absolute; top:50%; height:4px; margin-top:-2px; border-radius:2px}
+.gf-pista::before{left:0; right:0; background:var(--gris-20)}
+.gf-relleno{background:var(--primario-darken-1)}
+.gf-pista input{position:absolute; inset:0; width:100%; height:100%; margin:0; background:none; pointer-events:none;
+  appearance:none; -webkit-appearance:none}
+.gf-pista input::-webkit-slider-runnable-track{height:100%; background:none}
+.gf-pista input::-webkit-slider-thumb{-webkit-appearance:none; pointer-events:auto; width:1.25rem; height:1.25rem; border-radius:50%;
+  background:var(--primario-darken-1); border:3px solid var(--blanco-base); box-shadow:0 0 0 1px var(--primario-darken-1); cursor:pointer}
+.gf-pista input::-moz-range-thumb{pointer-events:auto; width:1rem; height:1rem; border-radius:50%;
+  background:var(--primario-darken-1); border:3px solid var(--blanco-base); cursor:pointer}
+.gf-pista input:focus-visible::-webkit-slider-thumb{box-shadow:var(--focus-ring)}
+.gf-cal{width:39rem; max-width:calc(100vw - 2rem); box-sizing:border-box}
+.gf-atajos{flex-wrap:wrap; margin-bottom:0.75rem}
+.gf-cal-desliz{margin:0 0 0.25rem}
+.gf-cal-desliz .gf-pista{margin-top:0.25rem}
+.gf-filas-cab{display:flex; justify-content:space-between; margin:0.5rem 0}
+.gf-anios{display:flex; flex-direction:column; gap:0.375rem}
+.gf-anio{display:flex; align-items:center; gap:0.5rem}
+.gf-anio > b{width:2.75rem; flex:none}
+/* Un solo año: grilla de calendario centrada, con el año encima. */
+.gf-anio:only-child{display:block; width:100%; max-width:22rem; margin:0 auto}
+.gf-anio:only-child > b{display:block; width:auto; text-align:center; line-height:2rem; margin-bottom:0.25rem}
+.gf-grilla{flex:1; display:grid; grid-template-columns:repeat(4, 1fr); gap:0.25rem}
+.gf-grilla.gf-grilla--fila{grid-template-columns:repeat(12, 1fr); gap:0.125rem}
+.gf-grilla button,.gf-btn{font:inherit; border:1px solid var(--gris-20); background:var(--blanco-base); border-radius:var(--radius-s); cursor:pointer}
+.gf-grilla button{padding:0.5rem 0; text-transform:capitalize}
+.gf-grilla--fila button{padding:0.375rem 0; font-size:0.875rem}
+.gf-grilla button:hover:not(:disabled),.gf-btn:hover:not(:disabled){background:var(--gris-5)}
+.gf-grilla button:disabled,.gf-btn:disabled{color:var(--gris-40); cursor:default}
+.gf-grilla button.en-rango{background:var(--primario-lighten-5)}
+.gf-grilla button[aria-pressed="true"]{background:var(--primario-darken-1); border-color:var(--primario-darken-1); color:var(--blanco-base)}
+.gf-previando .gf-grilla button.en-rango{outline:1px dashed var(--primario-darken-1); outline-offset:-4px}
+.gf-ayuda{margin:0.5rem 0 0; font-size:0.8125rem; color:var(--gris-60)}
+.gf-cal-pie{display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.75rem}
+.gf-btn{padding:0.375rem 1rem}
+.gf-btn--pri,.gf-btn--pri:hover:not(:disabled){background:var(--primario-darken-1); border-color:var(--primario-darken-1); color:var(--blanco-base)}
 .grupo-var{display:flex; gap:0.25rem}
 .grupo-var button{padding:0.375rem 0.875rem; border:1px solid var(--gris-20); border-radius:var(--radius-pill);
   background:var(--blanco-base); font-size:0.8125rem; font-weight:500; color:var(--gris-70); cursor:pointer}
@@ -673,6 +713,8 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
               <svg class="ico chip-flecha" viewBox="0 0 24 24" aria-hidden="true" data-i="flecha"></svg></summary>
             <div class="ges-combo-lista" id="ges-combo-lista"></div>
           </details>
+          <!-- Periodo: solo en Gestión de Bienes, mismo patrón que Trámites. -->
+          <div class="ges-fechas" id="ges-fechas" hidden></div>
           <details class="ges-combo" id="mat-filtro" hidden>
             <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="filtro"></svg>
               <span class="chip-rot">Materia:</span><span id="mat-combo-resumen"></span>
@@ -1393,9 +1435,10 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
   }
   // ------------------------------------------------------ gestión de Bienes
   // Ingresados y finalizados son flujo del periodo (se suman); el stock es
-  // saldo (acumulado desde 1998, no solo del año elegido). La comparación es
-  // siempre contra el mismo tramo del año anterior, nunca mes contra mes: con
-  // datos reales el conteo mensual por trámite es demasiado ruidoso. Los
+  // saldo (acumulado desde 1998, no solo del periodo elegido). La página mira
+  // el mes o tramo elegido en «Periodo» (por defecto el último mes cerrado)
+  // contra el mismo mes o tramo del año anterior, nunca contra el mes previo:
+  // la estacionalidad haría ruido. Los
   // trámites se filtran con checkboxes propios de la página (no con el filtro
   // global, que aquí solo elige la SEREMI); el gráfico por SEREMI respeta ese
   // filtro de trámites, nunca el de SEREMI, para poder ver y elegir las 16.
@@ -1503,8 +1546,13 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
       $('ges-barras').innerHTML = '';
       return;
     }
-    var x = AGG.bienes(D, { region: filtro.r === null ? null : D.regiones[filtro.r].codigo, tramites: elegidos });
+    var x = AGG.bienes(D, { region: filtro.r === null ? null : D.regiones[filtro.r].codigo, tramites: elegidos,
+                            desde: rangoGes.desde, hasta: rangoGes.hasta });
     var corte = mesLargo(x.corte), corteAnt = x.corteAnterior ? mesLargo(x.corteAnterior) : null;
+    // Rótulos del mes (o tramo) elegido y del mismo tramo un año antes.
+    var per = periodo(x.desde, x.corte), perAnt = periodo(x.desdeAnterior, x.corteAnterior);
+    var perC = periodo(x.desde, x.corte, true), perAntC = periodo(x.desdeAnterior, x.corteAnterior, true);
+    var parcial = x.corte === G_PARCIAL ? ' (parcial)' : '';
 
     // ---- KPIs: Ingresados/Finalizados/Stock usan el mismo color que su
     // categoría en el gráfico de barras de abajo (COLOR_GES), para que se
@@ -1518,16 +1566,16 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
       : pctCerrado < 0.75 ? '--error-darken-3' : pctCerrado < 0.90 ? '--chart-estado-alerta' : '--exito-darken-3';
     var pctCerradoTxt = colorCerrado
       ? '<b style="color:var(' + colorCerrado + ')">' + pct(pctCerrado, 0) + '</b>' : pct(pctCerrado, 0);
-    var textoRezago = rezagoAct === null ? 'sin datos a diciembre de 2025'
+    var textoRezago = rezagoAct === null ? (x.corte <= '2025-12' ? 'Se mide desde enero de 2026.' : 'sin datos a diciembre de 2025')
       : !rezagoBase ? 'No había casos en rezago al 31-12-2025.'
       : 'Se ha finalizado un ' + pctCerradoTxt + ' de los ' + num(rezagoBase) +
         ' casos rezagados (casos que al 31-12-2025 estaban en proceso).';
     var tarjetas = [
-      ['documento', 'Ingresados ' + x.anioActual, num(x.kpi.ing.actual),
-       '<div class="kpi-pie">vs. mismo periodo ' + x.anioAnterior + ': ' + celdaVar(x.kpi.ing.variacion) + '</div>', COLOR_GES.ing],
-      ['listo', 'Finalizados ' + x.anioActual, num(x.kpi.fin.actual),
-       '<div class="kpi-pie">vs. mismo periodo ' + x.anioAnterior + ': ' + celdaVar(x.kpi.fin.variacion) + '</div>', COLOR_GES.fin],
-      ['casa', 'Stock de casos', num(x.kpi.moc.actual),
+      ['documento', 'Ingresados ' + perC + parcial, num(x.kpi.ing.actual),
+       '<div class="kpi-pie">vs. ' + perAntC + ': ' + celdaVar(x.kpi.ing.variacion) + '</div>', COLOR_GES.ing],
+      ['listo', 'Finalizados ' + perC + parcial, num(x.kpi.fin.actual),
+       '<div class="kpi-pie">vs. ' + perAntC + ': ' + celdaVar(x.kpi.fin.variacion) + '</div>', COLOR_GES.fin],
+      ['casa', 'Stock a ' + mesCorto(x.corte), num(x.kpi.moc.actual),
        '<div class="kpi-pie">' + (x.kpi.moc.anterior === null ? 'sin dato de ' + x.anioAnterior + ' con qué comparar'
          : 'vs. ' + corteAnt + ': ' + celdaVar(x.kpi.moc.variacion)) + '</div>', COLOR_GES.moc],
       ['reloj', 'Rezago', rezagoAct === null ? '—' : num(rezagoAct), '<div class="kpi-pie kpi-pie--texto">' + textoRezago + '</div>']
@@ -1542,8 +1590,8 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
     // segundo clic sobre el único elegido vuelve a mostrarlos todos), mismo
     // gesto que elegir una SEREMI en el mapa o en una barra.
     $('ges-tabla-tit').textContent = 'Detalle por trámite' + (filtro.r === null ? '' : ' · ' + D.regiones[filtro.r].nombre);
-    $('ges-tabla-sub').textContent = 'Acumulado ' + x.anioActual + ' a ' + corte + ', comparado con el mismo periodo de ' +
-      x.anioAnterior + '. El stock es el saldo de casos abiertos (ingresados menos ' +
+    $('ges-tabla-sub').textContent = (x.desde === x.corte ? 'Mes de ' : 'De ') + per + parcial + ', comparado con ' + perAnt +
+      '. El stock es el saldo de casos abiertos (ingresados menos ' +
       (D.gestion.origen === 'autorizaciones' ? 'finalizados' : 'bajas') + '), acumulado desde el inicio de la serie. ' +
       'El rezago es cuánto de lo que ya estaba en trámite al 31-12-2025 sigue sin resolver. Haz clic en un trámite para filtrarlo.';
     var soloUno = elegidos.length === 1;
@@ -1562,7 +1610,7 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
                   rezagoAct === null ? '—' : num(rezagoAct)]);
     }
     $('ges-tabla').innerHTML = tablaHtml(
-      ['Trámite', 'Ingresados', 'vs ' + x.anioAnterior, 'Finalizados', 'vs ' + x.anioAnterior, 'Stock', 'vs ' + x.anioAnterior, 'Rezago'],
+      ['Trámite', 'Ingresados', 'vs ' + perAntC, 'Finalizados', 'vs ' + perAntC, 'Stock', 'vs ' + mesCorto(x.corteAnterior), 'Rezago'],
       filas, true);
 
     // ---- Gráfico por SEREMI: siempre las 16, filtradas solo por trámite.
@@ -1571,11 +1619,11 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
     });
     $('ges-barras-tit').textContent = VAR_GES[varGestion] + ' por SEREMI';
     $('ges-ley-color').style.background = 'var(' + COLOR_GES[varGestion] + ')';
-    $('ges-ley-actual').textContent = VAR_GES[varGestion] + ' ' + x.anioActual;
-    $('ges-ley-anterior').textContent = 'Mismo periodo ' + x.anioAnterior;
+    $('ges-ley-actual').textContent = VAR_GES[varGestion] + ' ' + (varGestion === 'moc' ? mesCorto(x.corte) : perC);
+    $('ges-ley-anterior').textContent = varGestion === 'moc' ? mesCorto(x.corteAnterior) : perAntC;
     $('ges-barras-sub').textContent = (varGestion === 'moc'
       ? 'Stock de casos abiertos a ' + corte + (corteAnt ? ', comparado con el cierre de ' + corteAnt : '.')
-      : VAR_GES[varGestion] + ' acumulado ' + x.anioActual + ' a la fecha, comparado con el mismo periodo de ' + x.anioAnterior + '.') +
+      : VAR_GES[varGestion] + ' en ' + per + parcial + ', comparado con ' + perAnt + '.') +
       ' Haz clic en una SEREMI para filtrarla en todo el panel.';
     var valores = x.porRegion.map(function (p) { return p[varGestion]; });
     var tope = Math.max.apply(null, valores.map(function (v) { return Math.max(v.actual, v.anterior || 0); })) || 1;
@@ -1586,12 +1634,244 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
       var tick = v.anterior !== null && v.anterior !== undefined
         ? '<span class="meta-tick" style="left:' + Math.min(100, v.anterior / tope * 100).toFixed(1) + '%"></span>' : '';
       return '<button type="button" class="barra-fila"' + sel(r) + ' title="' + esc(p.nombre) + ': ' + num(v.actual) +
-        ' · ' + x.anioAnterior + ': ' + (v.anterior === null || v.anterior === undefined ? 'sin dato' : num(v.anterior)) + '">' +
+        ' · ' + (varGestion === 'moc' ? mesCorto(x.corteAnterior) : perAntC) + ': ' + (v.anterior === null || v.anterior === undefined ? 'sin dato' : num(v.anterior)) + '">' +
         '<span class="barra-nom">' + esc(p.nombre) + '</span>' +
         '<span class="pista"><span class="relleno" style="width:' + (v.actual / tope * 100).toFixed(1) +
         '%; background:var(' + COLOR_GES[varGestion] + ')"></span>' + tick + '</span>' +
         '<span class="barra-val">' + num(v.actual) + '</span></button>';
     }).join('');
+  }
+
+  // ---------------------------------------------- periodo de Gestión de Bienes
+  // La página mira un mes (o un tramo de meses) contra el mismo mes (tramo)
+  // del año anterior. El selector es un calendario de meses con deslizador,
+  // atajos, vista previa y botón «Aplicar» (elegido entre varias variantes el
+  // 10-12-2026). El mes de D.generado está en curso: no es el valor inicial
+  // (trampa 1 de CLAUDE.md §3), pero se puede elegir y se rotula «(parcial)».
+  var G_MESES = D.gestion.meses.filter(function (k) { return k >= '2020-01' && k <= D.gestion.mes_parcial; });
+  var G_PARCIAL = D.generado.slice(0, 7) <= D.gestion.mes_parcial ? D.gestion.mes_parcial : null;
+  var G_CERRADO = G_PARCIAL ? G_MESES[G_MESES.length - 2] : D.gestion.mes_parcial;
+  // El deslizador mide 36 rem fijos: con 4 años calendario cada mes ocupa
+  // ~12 px (con los 83 meses desde 2020 eran 6 px, imposibles de atinar).
+  var G_DESLIZ = G_MESES.filter(function (k) { return +k.slice(0, 4) >= +G_MESES[G_MESES.length - 1].slice(0, 4) - 3; });
+  var rangoGes = { desde: G_CERRADO, hasta: G_CERRADO };
+  // gfVista: [año inicial, año final] de las filas a la vista. gfPend: primer
+  // clic de un tramo. gfBorrador: lo elegido y aún no aplicado.
+  var gfVista = null, gfPend = null, gfAbierto = false, gfBorrador = null;
+
+  function mes3(k) { return mesDe(k).slice(0, 3); }
+  function mesCorto(k) { return mes3(k) + ' ' + k.slice(0, 4); }
+  // periodo('2026-09', '2026-11') → «septiembre a noviembre de 2026»; corto → «sep–nov 2026».
+  function periodo(a, b, corto) {
+    if (!a || !b) return '—';
+    var f = corto ? mesCorto : mesLargo;
+    if (a === b) return f(b);
+    if (a.slice(0, 4) === b.slice(0, 4)) return (corto ? mes3(a) + '–' : mesDe(a) + ' a ') + f(b);
+    return f(a) + (corto ? '–' : ' a ') + f(b);
+  }
+  function rotMes(k) { return mesLargo(k) + (k === G_PARCIAL ? ' (parcial)' : ''); }
+  function moverMes(k, n) { return G_MESES[Math.max(0, Math.min(G_MESES.length - 1, G_MESES.indexOf(k) + n))]; }
+  function dosDig(i) { return (i < 9 ? '0' : '') + (i + 1); }   // índice 0-11 → '01'…'12'
+
+  var ATAJOS = [['1', 'Último mes'], ['3', 'Últimos 3 meses'], ['6', 'Últimos 6 meses'], ['anio', 'Año a la fecha'], ['12', 'Últimos 12 meses']];
+  function rangoAtajo(c) {
+    return { desde: c === 'anio' ? G_CERRADO.slice(0, 4) + '-01' : moverMes(G_CERRADO, 1 - c), hasta: G_CERRADO };
+  }
+  function rangoCal() { return gfBorrador || rangoGes; }
+  // Todo cambio va al borrador; la página cambia solo con «Aplicar».
+  function cambiarCal(a, b, sinRedibujar) {
+    if (a > b) { var t = a; a = b; b = t; }
+    gfBorrador = { desde: a, hasta: b };
+    if (sinRedibujar) marcarCal(); else pintarFechas();
+  }
+
+  // Años a la vista: una fila por año que toque el tramo. estricto: exactamente
+  // esos (deslizador, atajos, al abrir); si no, se suman a los que ya había,
+  // para que no desaparezca la fila del primer clic. Tope: 4 filas.
+  function vistaPara(r, estricto) {
+    var y0 = +r.desde.slice(0, 4), y1 = +r.hasta.slice(0, 4);
+    if (!estricto && gfVista) { y0 = Math.min(y0, gfVista[0]); y1 = Math.max(y1, gfVista[1]); }
+    return [Math.max(y0, y1 - 3), y1];
+  }
+  function aniosVista() {
+    var v = gfVista || vistaPara(rangoCal(), true), a = [];
+    for (var y = v[0]; y <= v[1]; y++) a.push(y);
+    return a;
+  }
+  // Un solo año: la grilla de calendario (4 × 3). Desde dos: una fila por año.
+  function filasHtml() {
+    var v = aniosVista();
+    return v.map(function (y) { return gridAnio(y, v.length > 1); }).join('');
+  }
+  function gridAnio(anio, fila) {
+    return '<div class="gf-anio"><b>' + anio + '</b><div class="gf-grilla' + (fila ? ' gf-grilla--fila' : '') + '">' + MESES.map(function (m, i) {
+      var k = anio + '-' + dosDig(i);
+      return '<button type="button" data-k="' + k + '"' + (G_MESES.indexOf(k) < 0 ? ' disabled' : '') +
+        ' title="' + rotMes(k) + '">' + m.slice(0, 3) + '</button>';
+    }).join('') + '</div></div>';
+  }
+
+  // Deslizador doble: alMover(desde, hasta) recibe el tramo mientras se arrastra.
+  function htmlDesliz(r) {
+    var n = G_DESLIZ.length - 1;
+    var rango = function (cls, v, rot) {
+      var i = G_DESLIZ.indexOf(v < G_DESLIZ[0] ? G_DESLIZ[0] : v);
+      return '<input type="range" class="' + cls + '" min="0" max="' + n + '" value="' + i + '" aria-label="' + rot + '">';
+    };
+    return '<div class="gf-pista"><span class="gf-relleno"></span>' + rango('gf-a', r.desde, 'Desde') + rango('gf-b', r.hasta, 'Hasta') + '</div>';
+  }
+  function enlazarDesliz(caja, alMover) {
+    var n = G_DESLIZ.length - 1, a$ = caja.querySelector('.gf-a'), b$ = caja.querySelector('.gf-b'), rel = caja.querySelector('.gf-relleno');
+    function dibujar() {
+      var a = +a$.value, b = +b$.value;
+      if (a > b) { var t = a; a = b; b = t; }   // los pulgares se pueden cruzar
+      // El relleno va de centro a centro de los pulgares (1,25 rem de ancho).
+      rel.style.left = 'calc(0.625rem + (100% - 1.25rem) * ' + (a / n) + ')';
+      rel.style.width = 'calc((100% - 1.25rem) * ' + ((b - a) / n) + ')';
+      a$.setAttribute('aria-valuetext', rotMes(G_DESLIZ[+a$.value]));
+      b$.setAttribute('aria-valuetext', rotMes(G_DESLIZ[+b$.value]));
+      return [G_DESLIZ[a], G_DESLIZ[b]];
+    }
+    function mover() { var p = dibujar(); alMover(p[0], p[1]); }
+    a$.addEventListener('input', mover);
+    b$.addEventListener('input', mover);
+    dibujar();
+  }
+
+  // Marca en el lugar (sin rehacer el control, para no cortar un arrastre)
+  // el tramo elegido o, con el cursor encima tras el primer clic, el que se
+  // está por elegir. Si cambiaron los años a la vista, rehace solo las filas.
+  function marcarCal(hover) {
+    var cal = $('gf-cal');
+    if (!cal) return;
+    var r = rangoCal(), a = r.desde, b = r.hasta;
+    if (hover) { a = gfPend < hover ? gfPend : hover; b = gfPend < hover ? hover : gfPend; }
+    var filas = cal.querySelector('.gf-anios'), v = aniosVista();
+    if (filas.getAttribute('data-vista') !== v.join()) {
+      filas.innerHTML = filasHtml();
+      filas.setAttribute('data-vista', v.join());
+      var primero = +G_MESES[0].slice(0, 4), ultimo = +G_MESES[G_MESES.length - 1].slice(0, 4);
+      var ant = cal.querySelector('[data-vista-mover="-1"]'), sig = cal.querySelector('[data-vista-mover="1"]');
+      ant.textContent = '‹ ' + (v[0] - 1); ant.disabled = v[0] <= primero;
+      sig.textContent = (v[v.length - 1] + 1) + ' ›'; sig.disabled = v[v.length - 1] >= ultimo;
+    }
+    cal.classList.toggle('gf-previando', !!hover);
+    Array.prototype.forEach.call(cal.querySelectorAll('.gf-grilla button'), function (btn) {
+      var k = btn.getAttribute('data-k');
+      btn.setAttribute('aria-pressed', String(k === a || k === b));
+      btn.classList.toggle('en-rango', k > a && k < b);
+    });
+    Array.prototype.forEach.call(cal.querySelectorAll('[data-atajo]'), function (btn) {
+      var t = rangoAtajo(btn.getAttribute('data-atajo'));
+      btn.setAttribute('aria-pressed', String(t.desde === r.desde && t.hasta === r.hasta));
+    });
+    cal.querySelector('.gf-resumen').textContent = periodo(rangoGes.desde, rangoGes.hasta, true) + (rangoGes.hasta === G_PARCIAL ? ' (parcial)' : '');
+  }
+
+  // Deslizador arriba y filas abajo: al sumar o quitar un año la caja crece
+  // hacia abajo y el deslizador no se mueve bajo el cursor.
+  function pintarFechas() {
+    var r = rangoCal();
+    if (!gfVista) gfVista = vistaPara(r, true);
+    var v = aniosVista(), primero = +G_MESES[0].slice(0, 4), ultimo = +G_MESES[G_MESES.length - 1].slice(0, 4);
+    $('ges-fechas').innerHTML = '<details class="ges-combo" id="gf-cal"' + (gfAbierto ? ' open' : '') + '><summary>' + ico('calendario') +
+      '<span class="chip-rot">Periodo:</span><span class="gf-resumen"></span>' + ico('flecha', 'chip-flecha') + '</summary>' +
+      '<div class="ges-combo-lista gf-cal">' +
+      '<div class="grupo-var gf-atajos" role="group" aria-label="Atajos">' + ATAJOS.map(function (x) {
+        return '<button type="button" data-atajo="' + x[0] + '">' + x[1] + '</button>';
+      }).join('') + '</div>' +
+      '<div class="gf-cal-desliz"><span class="gf-ayuda">Arrastra para elegir el tramo (desde enero de ' + G_DESLIZ[0].slice(0, 4) +
+      '); se agrega una fila por cada año que toque.</span>' + htmlDesliz(r) + '</div>' +
+      '<div class="gf-filas-cab"><button type="button" class="gf-btn" data-vista-mover="-1" aria-label="Mostrar el año anterior"' +
+      (v[0] <= primero ? ' disabled' : '') + '>‹ ' + (v[0] - 1) + '</button>' +
+      '<button type="button" class="gf-btn" data-vista-mover="1" aria-label="Mostrar el año siguiente"' +
+      (v[v.length - 1] >= ultimo ? ' disabled' : '') + '>' + (v[v.length - 1] + 1) + ' ›</button></div>' +
+      '<div class="gf-anios" data-vista="' + v.join() + '">' + filasHtml() + '</div>' +
+      '<p class="gf-ayuda">' + (gfPend ? 'Ahora el mes final (el mismo, para uno solo).' : 'Un clic: un mes. Otro clic: el tramo entre los dos.') +
+      ' Esc o clic afuera para cancelar.</p>' +
+      '<div class="gf-cal-pie"><button type="button" class="gf-btn" data-accion="cancelar">Cancelar</button>' +
+      '<button type="button" class="gf-btn gf-btn--pri" data-accion="aplicar">Aplicar</button></div>' +
+      '</div></details>';
+    enlazarCal();
+  }
+  function enlazarCal() {
+    var cal = $('gf-cal');
+    marcarCal();
+    cal.addEventListener('toggle', function () {
+      // Al abrir (no al repintar abierto) el borrador parte del tramo vigente.
+      if (cal.open && !gfAbierto) {
+        gfBorrador = { desde: rangoGes.desde, hasta: rangoGes.hasta };
+        gfVista = vistaPara(rangoGes, true);
+      }
+      gfAbierto = cal.open;
+      if (!cal.open) { gfPend = null; gfBorrador = null; gfVista = vistaPara(rangoGes, true); }
+      marcarCal();
+    });
+    cal.querySelector('.ges-combo-lista').addEventListener('click', function (ev) {
+      var b = ev.target.closest('button');
+      if (!b || b.disabled) return;
+      var foco = null, acc = b.getAttribute('data-accion');
+      if (acc === 'cancelar') { cal.open = false; cal.querySelector('summary').focus(); return; }
+      if (acc === 'aplicar') {
+        var r = rangoCal();
+        gfAbierto = false; gfBorrador = null; gfPend = null; gfVista = null;
+        fijarRango(r.desde, r.hasta);
+        $('gf-cal').querySelector('summary').focus();
+        return;
+      }
+      if (b.hasAttribute('data-vista-mover')) {
+        // ‹ año / año ›: suma una fila; pasado el tope de 4 corre la ventana.
+        var d = +b.getAttribute('data-vista-mover'), vv = aniosVista();
+        gfVista = d < 0 ? [vv[0] - 1, Math.min(vv[vv.length - 1], vv[0] + 2)] : [Math.max(vv[0], vv[vv.length - 1] - 2), vv[vv.length - 1] + 1];
+        marcarCal();
+        if (!b.disabled) b.focus();
+        return;
+      }
+      if (b.hasAttribute('data-atajo')) {
+        var t = rangoAtajo(b.getAttribute('data-atajo'));
+        gfPend = null; gfVista = vistaPara(t, true);
+        foco = '[data-atajo="' + b.getAttribute('data-atajo') + '"]';
+        cambiarCal(t.desde, t.hasta);
+      } else {
+        var k = b.getAttribute('data-k');
+        foco = '[data-k="' + k + '"]';
+        gfVista = vistaPara({ desde: k, hasta: k }, false);
+        if (gfPend) { var a = gfPend; gfPend = null; cambiarCal(a, k); }
+        else { gfPend = k; cambiarCal(k, k); }
+      }
+      var nb = $('gf-cal').querySelector(foco);
+      if (nb && !nb.disabled) nb.focus();
+    });
+    var anios = cal.querySelector('.gf-anios');
+    anios.addEventListener('mouseover', function (ev) {
+      var b = ev.target.closest('button[data-k]');
+      if (gfPend && b && !b.disabled) marcarCal(b.getAttribute('data-k'));
+    });
+    anios.addEventListener('mouseleave', function () { marcarCal(); });
+    enlazarDesliz(cal.querySelector('.gf-cal-desliz'), function (a, b) {
+      gfPend = null; gfVista = vistaPara({ desde: a, hasta: b }, true);
+      cambiarCal(a, b, true);
+    });
+  }
+
+  function fijarRango(a, b) {
+    if (a > b) { var t = a; a = b; b = t; }
+    rangoGes = { desde: a, hasta: b };
+    pintarFechas();
+    pintarGestion();
+  }
+  function construirFechasGestion() {
+    // Un clic afuera cierra el calendario (isConnected: el clic que lo
+    // repinta deja el botón original fuera del documento). Esc también.
+    document.addEventListener('click', function (ev) {
+      var cal = $('gf-cal');
+      if (cal && cal.open && ev.target.isConnected && !cal.contains(ev.target)) cal.open = false;
+    });
+    document.addEventListener('keydown', function (ev) {
+      var cal = $('gf-cal');
+      if (ev.key === 'Escape' && cal && cal.open) { cal.open = false; cal.querySelector('summary').focus(); }
+    });
+    pintarFechas();
   }
 
   // ------------------------------------------------------------ gestión DCPR
@@ -2048,6 +2328,8 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
     // SEREMI en la barra de filtros, pero oculto en el resto de las páginas.
     $('ges-filtro').hidden = pagina !== 'gestion';
     if (pagina !== 'gestion') $('ges-filtro').removeAttribute('open');
+    $('ges-fechas').hidden = pagina !== 'gestion';
+    if (pagina !== 'gestion' && $('gf-cal')) $('gf-cal').open = false;
     // El combo de Materia solo sirve en Gestión de Convenios, mismo patrón.
     $('mat-filtro').hidden = pagina !== 'convenios';
     if (pagina !== 'convenios') $('mat-filtro').removeAttribute('open');
@@ -2139,7 +2421,7 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
      'Trámites de ' + FUENTE_BIENES.nombre + ': ' + D.gestion.tramites.map(function (t) { return t.nombre; }).join(', ') +
      (D.gestion.origen === 'autorizaciones'
        ? '. Una fila por expediente, por la región del inmueble; un finalizado sin fecha de término sale en la fecha de su última actualización, como en la fuente. Ingresados y finalizados son flujo del periodo (se suman); el stock es el saldo de casos abiertos (ingresados menos finalizados), acumulado'
-       : '. «Ventas por Propuesta Pública» incluye Concesión por propuesta pública. Ingresados y finalizados son flujo del periodo (se suman); el stock es el saldo de casos abiertos (ingresados menos bajas), acumulado') + ' desde el inicio de la serie, no solo del año elegido. La comparación es siempre contra el mismo tramo del año anterior, nunca mes contra mes. El rezago es una cota, no un conteo exacto: casos que ya estaban en trámite al 31-12-2025 y que al corte siguen sin resolver, calculado como el stock a esa fecha menos las bajas posteriores (sin bajar de cero), suponiendo que las bajas cierran primero lo más antiguo. El semáforo de la matriz usa finalizados del año a la fecha contra el mismo tramo del año anterior, siempre con los trámites completos, sin importar el filtro de la página. Alerta bajo ' +
+       : '. «Ventas por Propuesta Pública» incluye Concesión por propuesta pública. Ingresados y finalizados son flujo del periodo (se suman); el stock es el saldo de casos abiertos (ingresados menos bajas), acumulado') + ' desde el inicio de la serie, no solo del periodo elegido. La página muestra el mes (o tramo de meses) elegido en «Periodo», por defecto el último mes cerrado, contra el mismo mes (o tramo) del año anterior, nunca contra el mes previo. El mes en curso se puede elegir, pero va rotulado «(parcial)»: comparado con un mes completo del año anterior siempre parece una caída. El rezago es una cota, no un conteo exacto: casos que ya estaban en trámite al 31-12-2025 y que al corte siguen sin resolver, calculado como el stock a esa fecha menos las bajas posteriores (sin bajar de cero), suponiendo que las bajas cierran primero lo más antiguo. El semáforo de la matriz usa finalizados del año a la fecha contra el mismo tramo del año anterior, siempre con los trámites completos, sin importar el filtro de la página. Alerta bajo ' +
      dec(AGG.REGLAS.caidaMes * 100, 0) + ' % y crítico bajo ' + dec(AGG.REGLAS.caidaMesFuerte * 100, 0) + ' %.'],
     ['Presupuesto por SEREMI · ejecución y saldo por devengar',
      'Página 7 del Panel Presupuestario del Departamento de Presupuesto: presupuesto vigente, devengado, ejecución (devengado ÷ presupuesto) y saldo por devengar (presupuesto − devengado) de cada SEREMI, en M$, al corte financiero que publica la fuente. Alcance: ST21 solo comisiones de servicio, ST22, ST24 sin gastos en personal y ST29. Dos vistas, como en la fuente: con y sin contratos de suministro. La ejecución de un total sale de las sumas, no del promedio de las regiones. Sin serie mensual ni meta: no entra al semáforo; en la matriz del Resumen va como informativa. La fuente declara estas cifras sujetas a conciliación.'],
@@ -2252,6 +2534,7 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
   D.regiones.forEach(function (r, i) { if (r.codigo === vista[1]) filtro.r = i; });
   $('f-seremi').value = filtro.r === null ? '' : String(filtro.r);
   construirFiltroGestion();
+  construirFechasGestion();
   construirFiltroMaterias();
   // Pasar sobre un segmento o una fila de la tabla destaca los dos: el anillo
   // y su leyenda se leen como una sola pieza. Sin cursor encima, queda

@@ -233,19 +233,24 @@
   //   Stock (mochila) es SALDO: ingresados menos bajas acumulado desde el
   //   inicio de la serie (1998), nunca solo del año en curso — si se
   //   recortara al año, el stock no cuadraría con nada.
-  // El año «actual» es siempre el de D.gestion.mes_parcial, así que esto no
-  // hay que tocarlo cuando extraer.py traiga un mes nuevo. f = { region:
-  // '13'|null, tramites: [nombre,...]|null }: tramites admite varios, null
-  // o vacío = todos. porRegion respeta solo el filtro de trámites (para que
+  // Sin f.desde/f.hasta es el año a la fecha de D.gestion.mes_parcial (lo que
+  // usa el semáforo), así que esto no hay que tocarlo cuando extraer.py traiga
+  // un mes nuevo; la página pasa el mes o tramo elegido. f = { region:
+  // '13'|null, tramites: [nombre,...]|null, desde, hasta: 'AAAA-MM' }:
+  // tramites admite varios, null o vacío = todos. porRegion respeta solo el filtro de trámites (para que
   // el gráfico muestre las 16 con la elegida resaltada, como el resto del
   // panel); porTramite respeta solo el de región.
   function bienes(D, f) {
     var g = D.gestion, ms = g.meses, cubo = g.cubo;
     var nM = ms.length, nR = D.regiones.length, nT = g.tramites.length;
-    var anioActual = g.mes_parcial.slice(0, 4), mesNum = g.mes_parcial.slice(5, 7);
-    var anioAnterior = String(+anioActual - 1);
-    var hastaActual = ms.indexOf(g.mes_parcial), desdeActual = ms.indexOf(anioActual + '-01');
-    var hastaAnterior = ms.indexOf(anioAnterior + '-' + mesNum), desdeAnterior = ms.indexOf(anioAnterior + '-01');
+    // f.desde / f.hasta ('AAAA-MM', opcionales): tramo elegido en la página.
+    // Sin ellos, año a la fecha (lo que usa el semáforo). El anterior es
+    // siempre el mismo tramo corrido 12 meses.
+    function menos12(k) { return (+k.slice(0, 4) - 1) + k.slice(4); }
+    var hastaK = f.hasta || g.mes_parcial, desdeK = f.desde || hastaK.slice(0, 4) + '-01';
+    var anioActual = hastaK.slice(0, 4), anioAnterior = String(+anioActual - 1);
+    var hastaActual = ms.indexOf(hastaK), desdeActual = ms.indexOf(desdeK);
+    var hastaAnterior = ms.indexOf(menos12(hastaK)), desdeAnterior = ms.indexOf(menos12(desdeK));
 
     // Rezago: casos que ya estaban en trámite al 31-12-2025 y que al corte
     // siguen sin resolver. El cubo no trae el caso a caso, así que no hay
@@ -309,12 +314,15 @@
       return { actual: actual, anterior: anterior, variacion: variacion(actual, anterior) };
     }
 
+    // Un corte en 2025 o antes no tiene rezago: se mide desde el 31-12-2025.
+    if (hastaActual <= idxBase) idxBase = -1;
     var stockBase = idxBase >= 0 ? acumHasta(netoTotal, idxBase) : null;
     var rezago = stockBase === null ? null : Math.max(0, stockBase - bajasPost);
 
     return {
       anioActual: anioActual, anioAnterior: anioAnterior,
-      corte: g.mes_parcial, corteAnterior: hastaAnterior >= 0 ? ms[hastaAnterior] : null,
+      desde: desdeK, desdeAnterior: desdeAnterior >= 0 ? ms[desdeAnterior] : null,
+      corte: hastaK, corteAnterior: hastaAnterior >= 0 ? ms[hastaAnterior] : null,
       kpi: {
         ing: medida(ingA, ingP), fin: medida(finA, finP),
         moc: medida(acumHasta(netoTotal, hastaActual), hastaAnterior >= 0 ? acumHasta(netoTotal, hastaAnterior) : null),
