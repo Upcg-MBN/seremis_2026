@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es-CL">
 <head>
+<script>try { if (localStorage.getItem('modo-oscuro') === '1') document.documentElement.classList.add('modo-oscuro'); } catch (e) {}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Seguimiento de SEREMIs · Ministerio de Bienes Nacionales</title>
@@ -20,7 +21,7 @@ html{font-size:16px}
 @media (min-width:1024px){html{font-size:clamp(14px, min(9.077px + .3846vw, 7.667px + .8333vh), 16px)}}
 body{margin:0; background:var(--gris-5); color:var(--negro-text); font-family:var(--font-sans); font-size:1rem; line-height:1.4}
 :focus-visible{outline:none; box-shadow:var(--focus-ring)}
-::selection{background:var(--primario-base); color:var(--blanco-base)}
+::selection{background:var(--primario-base); color:var(--blanco-base-2)}
 *{scrollbar-width:thin; scrollbar-color:var(--gris-20) transparent}
 ::-webkit-scrollbar{width:0.625rem; height:0.625rem}
 ::-webkit-scrollbar-thumb{background:var(--gris-20); border-radius:var(--radius-pill)}
@@ -38,7 +39,7 @@ button{font:inherit; color:inherit}
 .app{display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto 0.25rem 1fr 0.75rem; min-height:100vh}
 
 /* ---------- Franja institucional ---------- */
-.cab{background:var(--primario-base); color:var(--blanco-base); min-height:6.75rem;
+.cab{background:var(--primario-base); color:var(--blanco-base-2); min-height:6.75rem;
   display:flex; align-items:center; gap:2rem; padding:0 3rem}
 /* Solo alto: fijar alto y ancho deforma el isologo (Manual de Normas Gráficas). */
 .cab img{height:4.25rem; display:block}
@@ -49,11 +50,12 @@ button{font:inherit; color:inherit}
 .cab-der{margin-left:auto; display:flex; align-items:center; gap:1.5rem}
 .sello{display:flex; align-items:center; gap:0.5rem; font-size:0.9375rem; color:rgba(255,255,255,.9); white-space:nowrap}
 .btn-borde{display:flex; align-items:center; gap:0.5rem; padding:0.625rem 1rem; border:1px solid rgba(255,255,255,.55);
-  border-radius:var(--radius-s); background:transparent; color:var(--blanco-base); font-size:0.9375rem; cursor:pointer;
+  border-radius:var(--radius-s); background:transparent; color:var(--blanco-base-2); font-size:0.9375rem; cursor:pointer;
   transition:background var(--duration-base) var(--ease-standard)}
 .btn-borde:hover{background:rgba(255,255,255,.12)}
+.btn-ico{padding:0.625rem}   /* modo oscuro: solo el ícono */
 .filete{background:var(--accent-base)}
-.barra-pie{background:var(--primario-darken-2); display:flex; align-items:center; justify-content:flex-end; padding:0 1rem; font:700 10px/1 var(--font-sans); color:var(--blanco-base)}
+.barra-pie{background:var(--primario-darken-2); display:flex; align-items:center; justify-content:flex-end; padding:0 1rem; font:700 10px/1 var(--font-sans); color:var(--blanco-base-2)}
 
 /* ---------- Menú de páginas ---------- */
 .cuerpo{display:flex; min-height:0}
@@ -270,7 +272,7 @@ button.barra-fila:hover{background:var(--gris-5)}
 /* ---------- Semáforo ----------
    Nunca solo color: cada celda lleva ícono y etiqueta (estándar §3). */
 .matriz{border-collapse:collapse; width:100%; font-size:max(12px,0.8125rem)}
-.matriz thead th{position:sticky; top:0; z-index:1; background:var(--primario-darken-1); color:var(--blanco-base);
+.matriz thead th{position:sticky; top:0; z-index:1; background:var(--primario-darken-1); color:var(--blanco-base-2);
   padding:0.375rem 0.625rem; font-weight:700; text-align:left; white-space:nowrap}
 .th-ej{display:block; font-size:max(11px,0.6875rem); font-weight:400; letter-spacing:.04em; opacity:.85}
 .matriz tbody th{text-align:left; font-weight:400; padding:0.1875rem 0.625rem; border-bottom:1px solid var(--gris-10); white-space:nowrap}
@@ -327,7 +329,7 @@ button.barra-fila:hover{background:var(--gris-5)}
 .tabla summary:hover{color:var(--primario-darken-2)}
 .tabla-caja{max-height:17.5rem; overflow:auto; margin-top:0.5rem}
 .tabla table,.datos table{border-collapse:collapse; width:100%; font-size:max(12px,0.8125rem); background:var(--blanco-base)}
-.tabla thead th,.datos thead th{position:sticky; top:0; background:var(--primario-darken-1); color:var(--blanco-base);
+.tabla thead th,.datos thead th{position:sticky; top:0; background:var(--primario-darken-1); color:var(--blanco-base-2);
   text-align:right; padding:0.4375rem 0.625rem; font-weight:700}
 .tabla thead th:first-child,.datos thead th:first-child{text-align:left}
 .tabla td,.tabla tbody th,.datos td,.datos tbody th{padding:0.3125rem 0.625rem; border-bottom:1px solid var(--gris-10);
@@ -345,6 +347,8 @@ button.barra-fila:hover{background:var(--gris-5)}
 .tabla tbody tr:nth-child(even),.datos tbody tr:nth-child(even){background:var(--gris-5)}
 .datos{overflow:auto; flex:1; min-height:0}
 .celda-var{display:inline-flex; align-items:center; gap:0.25rem; justify-content:flex-end; white-space:nowrap}
+.celda-var--bien{color:var(--exito-darken-3); font-weight:500}
+.celda-var--mal{color:var(--error-darken-3); font-weight:500}
 
 /* ---------- Tarjetas de indicador (catastro) ---------- */
 /* Catastro: seis tarjetas compactas en una fila (tamaño, luego tenencia); bajo
@@ -395,7 +399,7 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
 .opcion input{width:1.125rem; height:1.125rem; margin:0; accent-color:var(--primario-darken-1)}
 .dlg-pie{display:flex; justify-content:flex-end; gap:0.75rem; padding:1rem 1.5rem; border-top:1px solid var(--gris-10)}
 .btn-pri,.btn-sec{padding:0.625rem 1.25rem; border-radius:var(--radius-s); font-size:0.9375rem; cursor:pointer}
-.btn-pri{border:0; background:var(--primario-darken-1); color:var(--blanco-base); font-weight:500}
+.btn-pri{border:0; background:var(--primario-darken-1); color:var(--blanco-base-2); font-weight:500}
 .btn-pri:hover{background:var(--primario-darken-2)}
 .btn-sec{border:1px solid var(--gris-20); background:var(--blanco-base)}
 .btn-sec:hover{background:var(--gris-5)}
@@ -447,7 +451,6 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
   background:var(--primario-darken-1); border:3px solid var(--blanco-base); cursor:pointer}
 .gf-pista input:focus-visible::-webkit-slider-thumb{box-shadow:var(--focus-ring)}
 .gf-cal{width:39rem; max-width:calc(100vw - 2rem); box-sizing:border-box}
-.gf-atajos{flex-wrap:wrap; margin-bottom:0.75rem}
 .gf-cal-desliz{margin:0 0 0.25rem}
 .gf-cal-desliz .gf-pista{margin-top:0.25rem}
 .gf-filas-cab{display:flex; justify-content:space-between; margin:0.5rem 0}
@@ -465,17 +468,17 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
 .gf-grilla button:hover:not(:disabled),.gf-btn:hover:not(:disabled){background:var(--gris-5)}
 .gf-grilla button:disabled,.gf-btn:disabled{color:var(--gris-40); cursor:default}
 .gf-grilla button.en-rango{background:var(--primario-lighten-5)}
-.gf-grilla button[aria-pressed="true"]{background:var(--primario-darken-1); border-color:var(--primario-darken-1); color:var(--blanco-base)}
+.gf-grilla button[aria-pressed="true"]{background:var(--primario-darken-1); border-color:var(--primario-darken-1); color:var(--blanco-base-2)}
 .gf-previando .gf-grilla button.en-rango{outline:1px dashed var(--primario-darken-1); outline-offset:-4px}
 .gf-ayuda{margin:0.5rem 0 0; font-size:0.8125rem; color:var(--gris-60)}
 .gf-cal-pie{display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.75rem}
 .gf-btn{padding:0.375rem 1rem}
-.gf-btn--pri,.gf-btn--pri:hover:not(:disabled){background:var(--primario-darken-1); border-color:var(--primario-darken-1); color:var(--blanco-base)}
+.gf-btn--pri,.gf-btn--pri:hover:not(:disabled){background:var(--primario-darken-1); border-color:var(--primario-darken-1); color:var(--blanco-base-2)}
 .grupo-var{display:flex; gap:0.25rem}
 .grupo-var button{padding:0.375rem 0.875rem; border:1px solid var(--gris-20); border-radius:var(--radius-pill);
   background:var(--blanco-base); font-size:0.8125rem; font-weight:500; color:var(--gris-70); cursor:pointer}
 .grupo-var button:hover{background:var(--gris-5)}
-.grupo-var button[aria-pressed="true"]{background:var(--primario-darken-1); border-color:var(--primario-darken-1); color:var(--blanco-base)}
+.grupo-var button[aria-pressed="true"]{background:var(--primario-darken-1); border-color:var(--primario-darken-1); color:var(--blanco-base-2)}
 
 /* ---------- Tooltip ---------- */
 .tip{position:fixed; z-index:30; min-width:11.875rem; padding:0.625rem 0.75rem; background:var(--blanco-base); border-radius:var(--radius-m);
@@ -545,7 +548,7 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
     border:1px solid var(--gris-20); border-radius:var(--radius-s); background:var(--blanco-base);
     font-size:0.9375rem; font-weight:500; color:var(--primario-darken-1); cursor:pointer}
   .f-cuenta{display:grid; place-items:center; min-width:1.375rem; height:1.375rem; padding:0 0.375rem;
-    border-radius:var(--radius-pill); background:var(--primario-darken-1); color:var(--blanco-base); font-size:0.75rem}
+    border-radius:var(--radius-pill); background:var(--primario-darken-1); color:var(--blanco-base-2); font-size:0.75rem}
   .f-cuenta:empty{display:none}
   .estado{margin-left:0; min-width:0; font-size:0.8125rem}
   .filtros-hoja{display:none}
@@ -642,7 +645,76 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
 .informe .tabla table,.informe .datos table,.informe .matriz{font-size:8.5pt}
 .informe .tabla thead th,.informe .datos thead th,.informe .matriz thead th{position:static}
 .informe .tabla tr,.informe .matriz tr,.informe .datos tr,.informe .alerta,.informe .minuta{break-inside:avoid}
+
+/* ===== Segmentador de otorgante, gráficos nuevos y modo oscuro (11-12-2026) ===== */
+/* Segmentador de botones (Otorgante) en la barra de filtros. */
+.f-botones{align-items:center; flex-wrap:wrap}
+.f-botones[hidden]{display:none}
+.f-botones .chip-rot{margin-right:0.25rem; color:var(--gris-60); font-size:0.875rem}
+/* Convenios: barras angostas (la tarjeta es un tercio del ancho). */
+#cv-barras .barra-fila{grid-template-columns:minmax(0,9rem) minmax(0,1fr) 2rem}
+#cv-barras.cv-monto .barra-fila{grid-template-columns:minmax(0,7.75rem) minmax(0,1fr) 4.5rem}
+/* Convenios en una pantalla: el donut va como quinta tarjeta de la franja
+   de KPIs y «Vigentes por SEREMI» es una columna angosta junto a las tablas. */
+#cv-kpis{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.7fr)}
+.cv-otorg{display:flex; flex-direction:column; gap:0.375rem; padding:0.875rem 1rem}
+.cv-otorg-cuerpo{display:flex; align-items:center; gap:0.75rem}
+.cv-otorg-dn{flex:none; width:5.25rem; height:5.25rem}
+.cv-otorg-dn svg{display:block; width:100%; height:100%}
+.cv-otorg table{flex:1; border-collapse:collapse; font-size:0.8125rem; font-variant-numeric:tabular-nums}
+.cv-otorg td{padding:0.125rem 0.375rem; text-align:right; white-space:nowrap}
+.cv-otorg td:first-child{text-align:left}
+#p-convenios .fila--alta{flex:1 1 0; height:auto; min-height:0}
+#p-convenios .fila--alta > [data-sec="cv-region"]{flex:0 0 21rem}
+/* Gestión de Bienes: la evolución mensual llena lo que deja libre la tabla. */
+.ges-serie{flex:1 1 0; min-height:24rem}
+.k-linea{width:1.25rem; height:3px; border-radius:2px}
+#ges-tabla thead th{background:var(--gris-5); color:var(--negro-text); box-shadow:inset 0 -2px 0 var(--gris-30)}
+#ges-tabla :is(th,td):nth-child(2),#ges-tabla :is(th,td):nth-child(3){--grupo:var(--chart-1)}
+#ges-tabla :is(th,td):nth-child(4),#ges-tabla :is(th,td):nth-child(5){--grupo:var(--chart-2)}
+#ges-tabla :is(th,td):nth-child(6),#ges-tabla :is(th,td):nth-child(7){--grupo:var(--chart-estado-alerta)}
+#ges-tabla td:is(:nth-child(2),:nth-child(3),:nth-child(4),:nth-child(5),:nth-child(6),:nth-child(7)){
+  box-shadow:inset 0 0 0 999px color-mix(in srgb, var(--grupo) 7%, transparent)}
+#ges-tabla thead th:is(:nth-child(2),:nth-child(3),:nth-child(4),:nth-child(5),:nth-child(6),:nth-child(7)){
+  background:color-mix(in srgb, var(--grupo) 16%, var(--blanco-base)); box-shadow:inset 0 -2px 0 var(--grupo)}
+#ges-tabla :is(th,td):is(:nth-child(2),:nth-child(4),:nth-child(6),:nth-child(8)){border-left:2px solid var(--blanco-base)}
+#ges-vista{margin-left:auto}
+.ges-controles{flex-basis:100%; display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem 1.25rem}
+#ges-var[hidden],#ges-ley-seremi[hidden],#ges-ley-mes[hidden],#ges-barras[hidden]{display:none}
+.ges-serie svg{display:block; width:100%; height:100%}
+/* Sparkline al lado de la cifra, sin agrandar la tarjeta. */
+.kpi-fila{display:flex; align-items:flex-end; gap:0.75rem}
+.kpi-fila .chispa{flex:1; max-width:6rem; height:1.75rem; margin-bottom:0.375rem}
+.se-grilla{stroke:var(--gris-10); stroke-width:1}
+.se-base{stroke:var(--gris-40); stroke-width:1}
+.se-eje{fill:var(--chart-eje-texto); font-size:12px}
+.se-banda{fill:var(--gris-10)}
+.se-linea{fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round}
+.se-linea--parcial{stroke-dasharray:4 4}
+.se-hit .se-cruz{stroke:var(--gris-50); stroke-width:1; opacity:0}
+.se-hit:hover .se-cruz{opacity:1}
+/* Modo oscuro. Superficies de la escala marina del sistema de
+   diseño (--dark-*), tinta de la escala --secundario-*. Las series toman pasos
+   más claros, validados con validate_palette.js sobre --dark-base: lavanda,
+   verde azulado y azul claro (Bienes), y un rojo suave para el ST29. Solo en
+   pantalla: el PDF sale siempre en claro. */
+@media screen{
+  html.modo-oscuro{color-scheme:dark;
+    --blanco-base:var(--dark-base); --gris-5:var(--dark-darken-1); --gris-10:var(--dark-lighten-1); --gris-20:var(--dark-lighten-2);
+    --gris-30:var(--dark-lighten-3); --gris-40:var(--dark-lighten-4); --gris-50:var(--dark-lighten-5);
+    --gris-60:var(--secundario-darken-2); --gris-70:var(--secundario-darken-1); --gris-80:var(--blanco-white-78-2); --gris-90:var(--blanco-base-2);
+    --negro-text:var(--blanco-white-78-2); --negro-base:var(--blanco-base-2);
+    --secundario-base:var(--dark-lighten-1); --primario-lighten-5:var(--dark-lighten-2);
+    --primario-darken-1:var(--primario-lighten-1);
+    --chart-1:var(--chart-5); --chart-3:var(--primario-lighten-2); --chart-4:#e9717a; --chart-6:var(--exito-darken-1);
+    --exito-darken-3:var(--exito-darken-1); --error-darken-3:var(--error-lighten-1);
+    --chart-estado-bueno:var(--exito-darken-1); --chart-estado-critico:var(--error-lighten-1);
+    --chart-superficie:var(--dark-base); --chart-pagina:var(--dark-darken-1); --chart-grilla:var(--dark-lighten-1);
+    --chart-eje-texto:var(--secundario-darken-2); --chart-titulo:var(--blanco-white-78-2); --chart-estado-nulo:var(--dark-lighten-1);
+    --chart-relleno-suave-1:var(--dark-lighten-2); --chart-relleno-suave-2:var(--dark-lighten-1)}
+}
 @media print{
+  #modo-oscuro{display:none !important}
   /* Los cuadros de margen no leen variables del documento: gris #666 literal. */
   @page{size:A4; margin:14mm 14mm 16mm;
     @bottom-left{content:"Seguimiento de SEREMIs · Ministerio de Bienes Nacionales"; font:8pt Roboto,Arial,sans-serif; color:#666}
@@ -667,6 +739,7 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
       <div class="sello"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="update"></svg><span id="sello">—</span></div>
       <button type="button" class="btn-borde" id="exportar" aria-label="Exportar CSV" title="Exportar CSV: en el Resumen, el semáforo y las alertas; en las demás páginas, sus tablas"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="descarga"></svg><span class="btn-txt"><span class="btn-largo">Exportar </span>CSV</span></button>
       <button type="button" class="btn-borde" id="pdf" aria-label="Exportar PDF" title="Exportar PDF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="imprimir"></svg><span class="btn-txt"><span class="btn-largo">Exportar </span>PDF</span></button>
+      <button type="button" class="btn-borde btn-ico" id="modo-oscuro" aria-pressed="false" aria-label="Modo oscuro" title="Modo oscuro"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="contraste"></svg></button>
     </div>
   </header>
   <div class="filete"></div>
@@ -715,16 +788,20 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
           </details>
           <!-- Periodo: solo en Gestión de Bienes, mismo patrón que Trámites. -->
           <div class="ges-fechas" id="ges-fechas" hidden></div>
+          <div class="ges-fechas" id="dc-fechas" hidden></div>
+          <div class="ges-fechas" id="cdc-fechas" hidden></div>
           <details class="ges-combo" id="mat-filtro" hidden>
             <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="filtro"></svg>
               <span class="chip-rot">Materia:</span><span id="mat-combo-resumen"></span>
               <svg class="ico chip-flecha" viewBox="0 0 24 24" aria-hidden="true" data-i="flecha"></svg></summary>
             <div class="ges-combo-lista" id="mat-combo-lista"></div>
           </details>
+          <!-- Tipo de otorgante, solo en Gestión de Convenios. -->
+          <div class="grupo-var f-botones" id="cv-tipo-filtro" role="group" aria-label="Tipo de otorgante" hidden></div>
           <!-- Subtítulo: solo en Presupuesto, mismo patrón que Trámites y Materia. -->
           <label class="chip" id="pr-vista-filtro" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="documento"></svg><span class="chip-rot">Suministros:</span><select id="f-vista" aria-label="Contratos de suministro"><option value="con_suministros">Incluidos</option><option value="sin_suministros">Excluidos</option></select><svg class="ico chip-flecha" viewBox="0 0 24 24" aria-hidden="true" data-i="flecha"></svg></label>
           <label class="chip" id="pr-st-filtro" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="moneda"></svg><span class="chip-rot">Subtítulo:</span><select id="f-subtitulo"></select><svg class="ico chip-flecha" viewBox="0 0 24 24" aria-hidden="true" data-i="flecha"></svg></label>
-          <button type="button" class="enlace" id="f-reset"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="reiniciar"></svg>Ver todas</button>
+          <button type="button" class="enlace" id="f-reset"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-i="reiniciar"></svg>Restablecer filtros</button>
           <button type="button" class="btn-pri hoja-listo" id="f-listo">Ver resultados</button>
         </div>
         <div class="estado" id="estado" role="status"></div>
@@ -756,6 +833,8 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
 
       <!-- ------------------------------------------------ Cumplimiento CDC -->
       <section class="pagina" id="p-cdc" aria-label="Cumplimiento CDC" hidden>
+        <!-- KPIs del CDC. -->
+        <div class="kpis" id="cdc-kpis" data-sec="cdc-kpis"></div>
         <div class="fila fila--toda fila--2-3">
         <div class="tarjeta col angosto" data-sec="cdc-barras">
           <div class="t-cab">
@@ -793,12 +872,13 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
               <h2 id="pr-sg-tit">Por SEREMI</h2>
               <div class="grupo-var" id="pr-sg-orden" role="group" aria-label="Orden de las SEREMIs">
                 <button type="button" data-orden="territorial" aria-pressed="true">De norte a sur</button>
-                <button type="button" data-orden="dev" aria-pressed="false">Mayor devengado</button>
-                <button type="button" data-orden="pct" aria-pressed="false">Mayor ejecución</button>
+                <button type="button" data-orden="dev" aria-pressed="false">Mayor monto devengado</button>
+                <button type="button" data-orden="pct" aria-pressed="false">Mayor % de ejecución</button>
               </div>
               <div class="leyenda">
-                <span><i class="k-caja" style="background:var(--primario-darken-1)"></i>Devengado</span>
+                <span><i class="k-caja" style="background:var(--acento, var(--primario-darken-1))"></i>Devengado</span>
                 <span><i class="k-caja" style="background:var(--chart-relleno-suave-1)"></i>Saldo por devengar</span>
+                <span><i class="k-punteada"></i><span id="pr-ley-ritmo">Ritmo lineal</span></span>
               </div>
             </div>
             <p class="t-sub" id="pr-sg-sub"></p>
@@ -821,18 +901,31 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
         <div class="tarjeta col ancho" data-sec="ges-barras">
           <div class="t-cab">
             <h2 id="ges-barras-tit">Por SEREMI</h2>
+            <!-- Vista por SEREMI o por mes. -->
+            <div class="grupo-var" id="ges-vista" role="group" aria-label="Vista del gráfico">
+              <button type="button" data-vista="seremi" aria-pressed="true">Por SEREMI</button>
+              <button type="button" data-vista="mes" aria-pressed="false">Por mes</button>
+            </div>
+            <div class="ges-controles">
             <div class="grupo-var" id="ges-var" role="group" aria-label="Variable del gráfico">
               <button type="button" data-var="ing" aria-pressed="true">Ingresados</button>
               <button type="button" data-var="fin" aria-pressed="false">Finalizados</button>
               <button type="button" data-var="moc" aria-pressed="false">Stock</button>
             </div>
-            <div class="leyenda">
+            <div class="leyenda" id="ges-ley-seremi">
               <span><i class="k-caja" id="ges-ley-color"></i><span id="ges-ley-actual"></span></span>
               <span><i class="k-tick"></i><span id="ges-ley-anterior"></span></span>
+            </div>
+            <div class="leyenda" id="ges-ley-mes" hidden><span><i class="k-caja" style="background:var(--chart-1)"></i>Ingresados</span>
+              <span><i class="k-caja" style="background:var(--chart-2)"></i>Finalizados</span>
+              <span><i class="k-linea" style="background:var(--primario-darken-1)"></i>Saldo (ingresados − finalizados)</span>
+              <span><i class="k-caja" style="background:var(--gris-10)"></i>Periodo elegido</span></div>
             </div>
           </div>
           <p class="t-sub" id="ges-barras-sub"></p>
           <div class="barras" id="ges-barras"></div>
+          <div class="ges-serie" id="ges-serie" hidden></div>
+          <details class="tabla" id="ges-serie-tabla" hidden></details>
         </div>
         </div>
       </section>
@@ -872,6 +965,16 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
       <section class="pagina" id="p-convenios" aria-label="Gestión de Convenios" hidden>
         <div class="kpis" id="cv-kpis" data-sec="cv-kpis"></div>
         <div class="fila fila--alta">
+          <!-- Vigentes por SEREMI. -->
+          <div class="tarjeta col" data-sec="cv-region">
+            <div class="t-cab"><h2>Vigentes por SEREMI</h2>
+              <div class="grupo-var" id="cv-barras-var" role="group" aria-label="Medida del gráfico">
+                <button type="button" data-var="n" aria-pressed="true">N.º de convenios</button>
+                <button type="button" data-var="monto" aria-pressed="false">Monto</button>
+              </div></div>
+            <p class="t-sub" id="cv-barras-sub"></p>
+            <div class="barras" id="cv-barras"></div>
+          </div>
         <div class="tarjeta col ancho" data-sec="cv-tabla-ft">
           <div class="t-cab">
             <h2 id="cv-tabla-ft-tit">Convenios FT</h2>
@@ -913,7 +1016,7 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
       </section>
     </main>
   </div>
-  <div class="barra-pie"><span title="Versión del panel">v0</span></div>
+  <div class="barra-pie"><span title="Versión del panel">v1</span></div>
 </div>
 
 <dialog id="glosario" aria-labelledby="glo-tit">
@@ -986,6 +1089,7 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
 
   // ---- íconos: trazos del UI Kit gob.cl, los mismos del Power BI ----
   var ICONOS = {
+    contraste: '<path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2v16a8 8 0 0 0 0-16z"/>',
     update: '<path transform="translate(3 3)" d="M8 5v5l4.25 2.52.77-1.28-3.52-2.09V5H8zm10 2V0l-2.64 2.64A8.96 8.96 0 0 0 9 0a9 9 0 1 0 9 9h-2a7 7 0 1 1-2.05-4.95L11 7h7z"/>',
     descarga: '<path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>',
     filtro: '<path transform="translate(3 6)" d="M7 12h4v-2H7v2zM0 0v2h18V0H0zm3 7h12V5H3v2z"/>',
@@ -1082,7 +1186,7 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
   function desde(k) {
     var ms = D.dcpr.meses;
     return k.delta === null ? 'Sin informe anterior por región'
-      : signo(k.delta) + ' desde ' + mesDe(ms[ms.length - 2]) + ' (' + signoPct(k.variacion) + ')';
+      : signo(k.delta) + ' desde ' + mesDe(ms[ms.length - 2]) + ' (' + celdaVar(k.variacion, null, 1) + ')';
   }
 
   function seremiNombre() {
@@ -1220,22 +1324,22 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
 
     var tarjetas = [
       ['bandera', 'Cumplimiento CDC', COLOR[ec], pct(c.global),
-       '<div class="kpi-pie">' + ESTADO[ec].rot + ' · a ' + mesLargo(ultimo(D.cdc.meses)) + ', DIPLAP</div>'],
+       '<div class="kpi-pie">' + sem(ec) + ' · a ' + mesLargo(ultimo(D.cdc.meses)) + ', DIPLAP</div>', 'cdc'],
       ['moneda', 'Ejecución presupuestaria', '', pct(pr.pct),
-       '<div class="kpi-pie">Corte ' + fecha(D.presupuestoSeremi.corte) + ', con suministros, Panel Presupuestario</div>'],
+       '<div class="kpi-pie">Corte ' + fecha(D.presupuestoSeremi.corte) + ', con suministros, Panel Presupuestario</div>', 'presupuesto'],
       ['reloj', 'Rezago de Bienes', '', rezagoAct === null ? '—' : num(rezagoAct),
-       '<div class="kpi-pie kpi-pie--texto">' + textoRezago + '</div>'],
+       '<div class="kpi-pie kpi-pie--texto">' + textoRezago + '</div>', 'gestion'],
       ['documento', 'Títulos entregados en 2026', '', num(dc.titulos.actual),
-       '<div class="kpi-pie">' + desde(dc.titulos) + '</div>'],
+       '<div class="kpi-pie">' + desde(dc.titulos) + '</div>', 'dcpr'],
       ['documento', 'Convenios vigentes', '', num(cv.kpi.vigentes),
-       '<div class="kpi-pie">' + (D.convenios.corte ? 'Corte ' + fecha(D.convenios.corte) : 'Base_Convenios.xlsx') + '</div>']
+       '<div class="kpi-pie">' + (D.convenios.corte ? 'Corte ' + fecha(D.convenios.corte) : 'Base_Convenios.xlsx') + '</div>', 'convenios']
     ];
     $('kpis').innerHTML = tarjetas.map(function (t) {
       var c = t[2] ? ' kpi-rot--' + t[2] : '', n = t[2] ? ' kpi-num--' + t[2] : '';
       var cifra = typeof t[3] === 'string' && /[a-zA-ZáéíóúÁÉÍÓÚñÑ]/.test(t[3])
         ? '<div class="kpi-num' + n + '" style="font-size:1.5rem">' + esc(t[3]) + '</div>'
         : '<div class="kpi-num' + n + '">' + t[3] + '</div>';
-      return '<div class="tarjeta kpi"><div class="kpi-rot' + c + '">' + ico(t[0], 'ico--22') + t[1] + '</div>' +
+      return '<div class="tarjeta kpi" data-pag="' + t[5] + '"><div class="kpi-rot' + c + '">' + ico(t[0], 'ico--22') + t[1] + '</div>' +
         cifra + t[4] + '</div>';
     }).join('');
   }
@@ -1264,17 +1368,25 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
     { rot: 'CDC', pag: 'cdc', estado: function (r) { return SEM[r].celdas.cdc; } },
     // Sin meta en la fuente desde que el CDC por SEREMI dejó de publicarse
     // (15-10-2026): informativa, como Convenios.
-    { rot: 'Presupuesto', pag: 'presupuesto', info: true },
+    { rot: 'Presupuesto', sub: '% de ejecución', pag: 'presupuesto', info: true, cifra: function (r) {   // % de ejecución
+      var x = AGG.presupuestoSeremi(D, r, 'con_suministros');
+      return { txt: pct(x.pct), det: 'ejecución ' + pct(x.pct) + ' (devengado ' + money(x.dev) + ' de ' + money(x.budget) + ')' };
+    } },
     { rot: 'Bienes', pag: 'gestion', estado: function (r) { return SEM[r].celdas.gestion; } },
     { rot: 'Regularización', pag: 'dcpr', estado: function (r) { return SEM[r].celdas.dcpr; } },
-    { rot: 'Convenios', pag: 'convenios', info: true }
+    { rot: 'Convenios', sub: 'n.º vigentes', pag: 'convenios', info: true, cifra: function (r) {   // N.º de vigentes
+      var x = AGG.convenios(D, { region: D.regiones[r].codigo, materias: null });
+      return { txt: num(x.kpi.vigentes) + ' vigente' + (x.kpi.vigentes === 1 ? '' : 's'),
+               det: num(x.kpi.vigentes) + ' convenios vigentes por ' + pesos(x.kpi.monto) };
+    } }
   ];
-  function celdaInfo() {
-    return '<span class="sem" title="Informativo: sin umbral de alerta definido para esta dimensión.">' +
-      ico('info', 'ico--16') + '<span class="sem-rot">Informativo</span></span>';
+  function celdaInfo(c) {
+    return '<span class="sem" title="' + (c ? esc(c.det) + '. ' : '') + 'Informativo: sin umbral de alerta definido para esta dimensión.">' +
+      ico('info', 'ico--16') + '<span class="sem-rot">' + (c ? c.txt : 'Informativo') + '</span></span>';
   }
   function etiquetasDim(d) {
     var e = [];
+    if (d.sub) e.push(d.sub);
     if (d.info) e.push('informativo');
     if (d.demo) e.push('ejemplo');
     return e.length ? '<span class="th-ej">' + e.join(' · ') + '</span>' : '';
@@ -1292,9 +1404,12 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
       return '<tr><th scope="row"><button type="button" class="matriz-seremi" data-cod="' + reg.codigo +
         '" aria-pressed="' + (filtro.r === r) + '" title="Filtrar por ' + esc(reg.nombre) + '">' + esc(reg.nombre) + '</button></th>' +
         MATRIZ_DIMS.map(function (d) {
-          if (d.info) return '<td><button type="button" class="matriz-celda" data-cod="' + reg.codigo + '" data-pag="' + d.pag +
-            '" aria-label="' + esc(reg.nombre) + ' · ' + d.rot + ': informativo, sin umbral de alerta definido. Filtrar e ir a ' + d.rot + '.">' +
-            celdaInfo() + '</button></td>';
+          if (d.info) {
+            var ci = d.cifra ? d.cifra(r) : null;
+            return '<td><button type="button" class="matriz-celda" data-cod="' + reg.codigo + '" data-pag="' + d.pag +
+              '" aria-label="' + esc(reg.nombre) + ' · ' + d.rot + ': ' + (ci ? esc(ci.det) + ', ' : '') +
+              'informativo, sin umbral de alerta definido. Filtrar e ir a ' + d.rot + '.">' + celdaInfo(ci) + '</button></td>';
+          }
           var e = d.estado(r);
           return '<td><button type="button" class="matriz-celda" data-cod="' + reg.codigo + '" data-pag="' + d.pag +
             '" aria-label="' + esc(reg.nombre) + ' · ' + d.rot + ': ' + ESTADO[e].rot + '. Filtrar e ir a ' + d.rot + '.">' +
@@ -1352,26 +1467,34 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
   // serie: todas en azul institucional; el estado va con ícono y etiqueta al
   // lado de la cifra. La marca punteada es el umbral de 90 %. Al hacer clic en
   // una SEREMI se filtra el panel y al lado quedan sus indicadores bajo 90 %.
+  // Mes elegido para las barras (por defecto el último). El detalle
+  // de indicadores solo existe al último mes: ese lado no cambia.
+  var mesCdc = D.cdc.meses.length - 1;
   function pintarCdc() {
     var mes = mesLargo(ultimo(D.cdc.meses)), umbral = pct(AGG.REGLAS.cdcAlerta, 0);
+    var ultimoMes = mesCdc === D.cdc.meses.length - 1;
     var filas = D.regiones.map(function (reg, r) {
       var c = SEM[r].detalle.cdc;
-      return { r: r, nom: reg.nombre, v: c.global, e: SEM[r].celdas.cdc, bajo: c.bajo.length, n: c.indicadores.length };
+      if (ultimoMes) return { r: r, nom: reg.nombre, v: c.global, e: SEM[r].celdas.cdc, bajo: c.bajo.length, n: c.indicadores.length };
+      var v = AGG.cdc(D, r).serie[mesCdc];
+      return { r: r, nom: reg.nombre, v: v, e: v === null ? 'bueno' : AGG.estadoCumpl(v), bajo: null, n: c.indicadores.length };
     });
     var tope = Math.max(1.1, Math.max.apply(null, filas.map(function (f) { return f.v || 0; })));
-    $('cdc-tit').textContent = 'Cumplimiento global por SEREMI · ' + mes;
-    $('cdc-sub').textContent = 'Mismo cálculo que el panel de DIPLAP. Haz clic en una SEREMI para ver al lado sus indicadores bajo ' + umbral + '.';
+    $('cdc-tit').textContent = 'Cumplimiento global por SEREMI';
+    pintarKpisCdc(filas, umbral, mes);
+    $('cdc-sub').textContent = 'Mismo cálculo que el panel de DIPLAP, a ' + mesLargo(D.cdc.meses[mesCdc]) +
+      '. Haz clic en una SEREMI para ver al lado sus indicadores bajo ' + umbral + (ultimoMes ? '.' : ' (esos son siempre de ' + mes + ').');
     $('cdc-barras').classList.toggle('con-sel', filtro.r !== null);
     $('cdc-barras').innerHTML = filas.map(function (f) {
       return '<button type="button" class="barra-fila" data-r="' + f.r + '" aria-pressed="' + (filtro.r === f.r) + '" title="' +
-        esc(f.nom) + ': ' + pct(f.v) + ', ' + ESTADO[f.e].rot.toLowerCase() + ' · ' + f.bajo + ' de ' + f.n + ' indicadores bajo ' + umbral + '">' +
+        esc(f.nom) + ': ' + pct(f.v) + ', ' + ESTADO[f.e].rot.toLowerCase() + (f.bajo === null ? '' : ' · ' + f.bajo + ' de ' + f.n + ' indicadores bajo ' + umbral) + '">' +
         '<span class="barra-nom">' + esc(f.nom) + '</span>' +
-        '<span class="pista"><span class="relleno" style="width:' + (f.v / tope * 100).toFixed(1) + '%"></span>' +
+        '<span class="pista"><span class="relleno" style="width:' + ((f.v || 0) / tope * 100).toFixed(1) + '%"></span>' +
         '<span class="meta-tick meta-tick--umbral" style="left:' + (AGG.REGLAS.cdcAlerta / tope * 100).toFixed(1) + '%"></span></span>' +
         '<span class="barra-val">' + pct(f.v) + '<small>' + sem(f.e) + '</small></span></button>';
     }).join('');
     tablaDe($('cdc-tabla'), 'Ver tabla de datos', ['SEREMI', 'Cumplimiento global', 'Estado', 'Indicadores bajo ' + umbral],
-      filas.map(function (f) { return [f.nom, pct(f.v), ESTADO[f.e].rot, f.bajo + ' de ' + f.n]; }));
+      filas.map(function (f) { return [f.nom, pct(f.v), ESTADO[f.e].rot, f.bajo === null ? '—' : f.bajo + ' de ' + f.n]; }));
 
     // Indicadores bajo el umbral: de la SEREMI elegida o de todas, del peor al mejor.
     var c = AGG.cdc(D, filtro.r);
@@ -1397,6 +1520,26 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
       : '<p class="vacio">Todos los indicadores del CDC están en ' + umbral + ' o más.</p>';
   }
 
+  // Cuatro tarjetas del CDC. Cumplimiento y SEREMIs bajo el umbral
+  // siguen el mes elegido; los indicadores solo existen al último mes.
+  function pintarKpisCdc(filas, umbral, mes) {
+    var serie = AGG.cdc(D, filtro.r).serie, v = serie[mesCdc], ant = mesCdc > 0 ? serie[mesCdc - 1] : null;
+    var e = v === null ? 'bueno' : AGG.estadoCumpl(v);
+    var bajo = filas.filter(function (f) { return f.v !== null && f.v < AGG.REGLAS.cdcAlerta; }).length;
+    var c = AGG.cdc(D, filtro.r), sinCausa = c.bajo.filter(function (f) { return !f.causa; }).length;
+    var mesSel = mesLargo(D.cdc.meses[mesCdc]);
+    $('cdc-kpis').innerHTML = [
+      ['bandera', 'Cumplimiento global · ' + seremiNombre(), pct(v), COLOR[e],
+       sem(e) + (v === null || !ant ? '' : ' · vs. mes anterior: ' + celdaVar((v - ant) / ant, null, 1))],
+      ['alerta', 'SEREMIs bajo ' + umbral, num(bajo) + ' de 16', '', 'A ' + mesSel],
+      ['documento', 'Indicadores bajo ' + umbral, num(c.bajo.length) + ' de ' + num(c.indicadores.length), '', 'A ' + mes + ' · ' + seremiNombre()],
+      ['info', 'Bajo ' + umbral + ' sin análisis de causa', num(sinCausa), '', sinCausa ? 'De los ' + num(c.bajo.length) + ' bajo el umbral' : 'Todos tienen análisis de causa']
+    ].map(function (t) {
+      return '<div class="tarjeta kpi"><div class="kpi-rot">' + ico(t[0], 'ico--22') + esc(t[1]) + '</div>' +
+        '<div class="kpi-num' + (t[3] ? ' kpi-num--' + t[3] : '') + '">' + t[2] + '</div><div class="kpi-pie">' + t[4] + '</div></div>';
+    }).join('');
+  }
+
   function tarjetaInd(rot, cifra, grafico, pie) {
     return '<div class="tarjeta ind"><div class="ind-rot">' + esc(rot) + '</div>' +
       '<div class="ind-num">' + cifra + '</div><div class="chispa">' + grafico + '</div>' +
@@ -1407,12 +1550,18 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
   // color de estado (con su ícono) aparece solo cuando se cruza el umbral de la
   // regla: pintar de rojo un −1,7 % que no es alerta decía otra cosa.
   var REGLA_TRIM = ['caida', 'caidaFuerte'];
-  function celdaVar(v, regla) {
+  // `sentido` (opcional) colorea la variación según si es buena o
+  // mala, como en «Carga de trabajo de expedientes en sistemas»: 1 = más es
+  // mejor (finalizados), −1 = más es peor (stock). Sin sentido queda neutra
+  // (ingresados). La flecha va siempre: el color nunca va solo.
+  function celdaVar(v, regla, sentido) {
     if (v === null) return '—';
     v = redondeoPct(v);
     var e = regla && v < AGG.REGLAS[regla[0]] ? (v < AGG.REGLAS[regla[1]] ? 'critico' : 'alerta') : null;
     var marca = e ? ico('alerta', 'ico--16') : v === 0 ? '' : ico(v > 0 ? 'sube' : 'baja', 'ico--16');
-    return '<span class="celda-var' + (e ? ' sem sem--' + e : '') + '"' + (e ? ' title="' + ESTADO[e].rot + '"' : '') + '>' +
+    var juicio = !e && sentido && v !== 0 ? (v * sentido > 0 ? ' celda-var--bien' : ' celda-var--mal') : '';
+    return '<span class="celda-var' + juicio + (e ? ' sem sem--' + e : '') + '"' +
+      (e ? ' title="' + ESTADO[e].rot + '"' : juicio ? ' title="' + (juicio === ' celda-var--bien' ? 'Mejora' : 'Empeora') + ' respecto del periodo anterior"' : '') + '>' +
       marca + signoPct(v) + '</span>';
   }
 
@@ -1430,13 +1579,13 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
     var pts = valores.map(function (v, i) {
       return (W * i / (n - 1)).toFixed(1) + ',' + (H - 3 - (v - min) / rango * (H - 6)).toFixed(1);
     }).join(' ');
-    return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Evolución de los últimos ' + n + ' trimestres">' +
-      '<polyline fill="none" stroke="var(--primario-darken-1)" stroke-width="2" vector-effect="non-scaling-stroke" points="' + pts + '"/></svg>';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Evolución de los últimos ' + n + ' meses">' +
+      '<polyline fill="none" stroke="var(--kpi, var(--primario-darken-1))" stroke-width="2" vector-effect="non-scaling-stroke" points="' + pts + '"/></svg>';
   }
   // ------------------------------------------------------ gestión de Bienes
   // Ingresados y finalizados son flujo del periodo (se suman); el stock es
   // saldo (acumulado desde 1998, no solo del periodo elegido). La página mira
-  // el mes o tramo elegido en «Periodo» (por defecto el último mes cerrado)
+  // el mes o tramo elegido en «Periodo» (por defecto el año a la fecha, de enero al último mes cerrado)
   // contra el mismo mes o tramo del año anterior, nunca contra el mes previo:
   // la estacionalidad haría ruido. Los
   // trámites se filtran con checkboxes propios de la página (no con el filtro
@@ -1451,7 +1600,10 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
   // sí están en esa paleta (azul y verde); para «amarillo» no hay un tono de
   // serie en la paleta, así que se reutiliza --chart-estado-alerta (ámbar),
   // el más parecido, en vez de inventar uno nuevo.
-  var COLOR_GES = { ing: '--chart-3', fin: '--chart-6', moc: '--chart-estado-alerta' };
+  var COLOR_GES = { ing: '--chart-1', fin: '--chart-2', moc: '--chart-estado-alerta' };   // Como «Carga de trabajo»
+  // Cifras de los KPI, también como «Carga de trabajo»: ingresados en la tinta
+  // del texto, finalizados verde y stock naranjo. Las barras usan COLOR_GES.
+  var COLOR_KPI_GES = { ing: '--negro-text', fin: '--chart-6', moc: '--chart-estado-alerta' };
 
   function tramitesElegidos() {
     return Array.prototype.map.call($('ges-combo-opciones').querySelectorAll('input:checked'), function (cb) { return cb.value; });
@@ -1522,6 +1674,12 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
       actualizarResumenTramites();
       pintarGestion();
     });
+    $('ges-vista').addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-vista]');
+      if (!b) return;
+      vistaGes = b.getAttribute('data-vista');
+      pintarGestion();
+    });
     $('ges-var').addEventListener('click', function (ev) {
       var b = ev.target.closest('button[data-var]');
       if (!b) return;
@@ -1554,9 +1712,7 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
     var perC = periodo(x.desde, x.corte, true), perAntC = periodo(x.desdeAnterior, x.corteAnterior, true);
     var parcial = x.corte === G_PARCIAL ? ' (parcial)' : '';
 
-    // ---- KPIs: Ingresados/Finalizados/Stock usan el mismo color que su
-    // categoría en el gráfico de barras de abajo (COLOR_GES), para que se
-    // reconozcan de un vistazo. Rezago no entra en ese gráfico, así que su
+    // ---- KPIs: Ingresados/Finalizados/Stock con COLOR_KPI_GES. Rezago no entra en ese gráfico, así que su
     // cifra queda sin colorear; lo que sí se colorea es el % ya cerrado de su
     // leyenda, con los mismos tres colores del semáforo (no es un estado del
     // semáforo real — esta página no entra ahí —, es solo la misma paleta).
@@ -1572,12 +1728,12 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
         ' casos rezagados (casos que al 31-12-2025 estaban en proceso).';
     var tarjetas = [
       ['documento', 'Ingresados ' + perC + parcial, num(x.kpi.ing.actual),
-       '<div class="kpi-pie">vs. ' + perAntC + ': ' + celdaVar(x.kpi.ing.variacion) + '</div>', COLOR_GES.ing],
+       '<div class="kpi-pie">vs. ' + perAntC + ': ' + celdaVar(x.kpi.ing.variacion) + '</div>', COLOR_KPI_GES.ing],
       ['listo', 'Finalizados ' + perC + parcial, num(x.kpi.fin.actual),
-       '<div class="kpi-pie">vs. ' + perAntC + ': ' + celdaVar(x.kpi.fin.variacion) + '</div>', COLOR_GES.fin],
+       '<div class="kpi-pie">vs. ' + perAntC + ': ' + celdaVar(x.kpi.fin.variacion, null, 1) + '</div>', COLOR_KPI_GES.fin],
       ['casa', 'Stock a ' + mesCorto(x.corte), num(x.kpi.moc.actual),
        '<div class="kpi-pie">' + (x.kpi.moc.anterior === null ? 'sin dato de ' + x.anioAnterior + ' con qué comparar'
-         : 'vs. ' + corteAnt + ': ' + celdaVar(x.kpi.moc.variacion)) + '</div>', COLOR_GES.moc],
+         : 'vs. ' + corteAnt + ': ' + celdaVar(x.kpi.moc.variacion, null, -1)) + '</div>', COLOR_KPI_GES.moc],
       ['reloj', 'Rezago', rezagoAct === null ? '—' : num(rezagoAct), '<div class="kpi-pie kpi-pie--texto">' + textoRezago + '</div>']
     ];
     $('ges-kpis').innerHTML = tarjetas.map(function (t) {
@@ -1599,14 +1755,14 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
       var elegido = soloUno && elegidos[0] === t.nombre;
       var boton = '<button type="button" class="btn-fila" data-tramite="' + esc(t.nombre) +
         '" aria-pressed="' + elegido + '">' + esc(t.nombre) + '</button>' + notaTramite(t.nombre);
-      return [boton, num(t.ing.actual), celdaVar(t.ing.variacion), num(t.fin.actual), celdaVar(t.fin.variacion),
-              num(t.moc.actual), t.moc.anterior === null ? '—' : celdaVar(t.moc.variacion),
+      return [boton, num(t.ing.actual), celdaVar(t.ing.variacion), num(t.fin.actual), celdaVar(t.fin.variacion, null, 1),
+              num(t.moc.actual), t.moc.anterior === null ? '—' : celdaVar(t.moc.variacion, null, -1),
               t.rezago.actual === null ? '—' : num(t.rezago.actual)];
     });
     if (x.porTramite.length > 1) {
       filas.push(['<b>Total</b>', num(x.kpi.ing.actual), celdaVar(x.kpi.ing.variacion), num(x.kpi.fin.actual),
-                  celdaVar(x.kpi.fin.variacion), num(x.kpi.moc.actual),
-                  x.kpi.moc.anterior === null ? '—' : celdaVar(x.kpi.moc.variacion),
+                  celdaVar(x.kpi.fin.variacion, null, 1), num(x.kpi.moc.actual),
+                  x.kpi.moc.anterior === null ? '—' : celdaVar(x.kpi.moc.variacion, null, -1),
                   rezagoAct === null ? '—' : num(rezagoAct)]);
     }
     $('ges-tabla').innerHTML = tablaHtml(
@@ -1640,24 +1796,206 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
         '%; background:var(' + COLOR_GES[varGestion] + ')"></span>' + tick + '</span>' +
         '<span class="barra-val">' + num(v.actual) + '</span></button>';
     }).join('');
+    pintarSerieGestion(elegidos);
+    var mes = vistaGes === 'mes';
+    Array.prototype.forEach.call($('ges-vista').querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-vista') === vistaGes));
+    });
+    ['ges-var', 'ges-ley-seremi', 'ges-barras'].forEach(function (id) { $(id).hidden = mes; });
+    ['ges-ley-mes', 'ges-serie', 'ges-serie-tabla'].forEach(function (id) { $(id).hidden = !mes; });
+    if (mes) {
+      var ms = D.gestion.meses, hasta = D.gestion.mes_parcial, desde = ms[Math.max(0, ms.indexOf(hasta) - 24)];
+      $('ges-barras-tit').textContent = 'Ingresados, finalizados y saldo por mes';
+      $('ges-barras-sub').textContent = seremiNombre() + ', de ' + mesLargo(desde) + ' a ' + mesLargo(hasta) +
+        (G_PARCIAL === hasta ? ' (parcial, en tono más claro)' : '') + '. Saldo sobre cero: ese mes el stock creció. Pasa el cursor para ver cada mes.';
+    }
   }
+  var vistaGes = 'seremi';
+
+  // ===================== Modo oscuro y gráficos nuevos (11-12-2026)
+  function pintarBotonModo() {
+    var oscuro = document.documentElement.classList.contains('modo-oscuro');
+    $('modo-oscuro').setAttribute('aria-pressed', String(oscuro));
+    $('modo-oscuro').setAttribute('aria-label', oscuro ? 'Modo claro' : 'Modo oscuro');
+    $('modo-oscuro').title = oscuro ? 'Modo claro' : 'Modo oscuro';
+  }
+  function iniciarExtras() {
+    pintarBotonModo();
+    $('modo-oscuro').addEventListener('click', function () {
+      var oscuro = document.documentElement.classList.toggle('modo-oscuro');
+      try { localStorage.setItem('modo-oscuro', oscuro ? '1' : '0'); } catch (e) {}
+      pintarBotonModo();
+    });
+    new ResizeObserver(function () { if (serieElegidos !== null && $('ges-serie').clientWidth) pintarSerieGestion(); }).observe($('ges-serie'));
+  }
+
+  // Escala «redonda» de un eje: paso de 1, 2, 2,5 o 5 × 10^k para unos 4
+  // tramos, y los tramos justos para cubrir el máximo (830 → 0 a 1.000).
+  function ejeY(max) {
+    var bruto = (max || 1) / 4, mag = Math.pow(10, Math.floor(Math.log10(bruto)));
+    var paso = [1, 2, 2.5, 5, 10].map(function (k) { return k * mag; }).filter(function (q) { return q >= bruto; })[0];
+    return { paso: paso, n: Math.max(1, Math.ceil((max || 1) / paso)) };
+  }
+
+  // Gestión de Bienes: evolución mensual en los últimos 25 meses (el corte y
+  // el mismo mes de un año antes quedan a la vista). Como el gráfico de
+  // «Carga de trabajo de expedientes en sistemas»: barras de ingresados y
+  // finalizados y el saldo (ingresados − finalizados) en línea, todo en una
+  // sola escala; el cero va marcado porque es la línea que el saldo cruza.
+  // El stock no va: es ~15 veces el flujo y aplastaría las barras (lo cuenta
+  // su KPI). Franja gris = periodo elegido. Mes en curso, barras atenuadas.
+  var serieElegidos = null;
+  function pintarSerieGestion(elegidos) {
+    if (elegidos !== undefined) serieElegidos = elegidos;
+    elegidos = serieElegidos;
+    var caja = $('ges-serie');
+    var ms = D.gestion.meses, hasta = D.gestion.mes_parcial, desde = ms[Math.max(0, ms.indexOf(hasta) - 24)];
+    var s = AGG.bienesSerie(D, { region: filtro.r === null ? null : D.regiones[filtro.r].codigo, tramites: elegidos, desde: desde, hasta: hasta });
+    var saldo = s.ing.map(function (v, i) { return v - s.fin[i]; });
+    var n = s.meses.length, W = caja.clientWidth || 640, H = caja.clientHeight || 320, ml = 52, mr = 14, mt = 10, mb = 22;
+    var paso = (W - ml - mr) / n, cx = function (i) { return ml + paso * (i + 0.5); };
+    var max = Math.max.apply(null, s.ing.concat(s.fin, saldo)), min = Math.min.apply(null, saldo.concat([0]));
+    var e = ejeY(max - min), lo = Math.floor(min / e.paso) * e.paso, hi = Math.max(lo + e.paso, Math.ceil(max / e.paso) * e.paso);
+    var Y = function (v) { return mt + (H - mt - mb) * (hi - v) / (hi - lo); }, y0 = Y(0), svg = [];
+    var a = s.meses.indexOf(rangoGes.desde), b = s.meses.indexOf(rangoGes.hasta);
+    if (b >= 0) {
+      a = a < 0 ? 0 : a;
+      svg.push('<rect class="se-banda" x="' + (cx(a) - paso / 2) + '" y="' + mt + '" width="' + paso * (b - a + 1) + '" height="' + (H - mt - mb) + '"/>');
+    }
+    var salto = (hi - lo) / e.paso > 6 ? 2 : 1, k = 0;
+    for (var v = lo; v <= hi + 1e-9; v += e.paso, k++) {
+      if (k % salto && v !== 0) continue;
+      svg.push('<line class="' + (v === 0 ? 'se-base' : 'se-grilla') + '" x1="' + ml + '" x2="' + (W - mr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/>' +
+        '<text class="se-eje" x="' + (ml - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + (v < 0 ? '−' + num(-v) : num(v)) + '</text>');
+    }
+    // Barras agrupadas, con 2 px de aire entre el par; punta redondeada.
+    var bw = Math.max(2, Math.min(14, (paso - 6) / 2));
+    function barra(x, v, color, tenue) {
+      var yv = Y(v), h = y0 - yv, q = Math.min(3, bw / 2, h);
+      if (h <= 0) return '';
+      return '<path style="fill:var(' + color + ')"' + (tenue ? ' opacity=".45"' : '') + ' d="M' + x.toFixed(1) + ',' + y0.toFixed(1) +
+        'V' + (yv + q).toFixed(1) + 'q0,' + (-q) + ' ' + q + ',' + (-q) + 'h' + (bw - 2 * q).toFixed(1) + 'q' + q + ',0 ' + q + ',' + q +
+        'V' + y0.toFixed(1) + 'Z"/>';
+    }
+    s.meses.forEach(function (m, i) {
+      var x0 = cx(i) - bw - 1, tenue = m === G_PARCIAL;
+      svg.push(barra(x0, s.ing[i], COLOR_GES.ing, tenue) + barra(x0 + bw + 2, s.fin[i], COLOR_GES.fin, tenue));
+    });
+    // Saldo encima, con halo blanco para que se lea sobre las barras.
+    var pts = saldo.map(function (v, i) { return cx(i).toFixed(1) + ',' + Y(v).toFixed(1); }).join(' ');
+    svg.push('<polyline points="' + pts + '" fill="none" stroke="var(--blanco-base)" stroke-width="5" stroke-linejoin="round"/>' +
+      '<polyline points="' + pts + '" fill="none" stroke="var(' + COLOR_SALDO + ')" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>');
+    saldo.forEach(function (v, i) {
+      svg.push('<circle cx="' + cx(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="3" fill="var(' + COLOR_SALDO + ')" stroke="var(--blanco-base)" stroke-width="1.5"/>');
+    });
+    s.meses.forEach(function (m, i) {
+      if ((n - 1 - i) % (W < 560 ? 6 : 3) === 0) svg.push('<text class="se-eje" x="' + cx(i) + '" y="' + (H - 5) + '" text-anchor="' + (i === n - 1 ? 'end' : 'middle') + '">' + mes3(m) + ' ' + m.slice(2, 4) + '</text>');
+      svg.push('<g class="se-hit"><rect x="' + (cx(i) - paso / 2) + '" y="' + mt + '" width="' + paso + '" height="' + (H - mt - mb) + '" fill="transparent"/>' +
+        '<line class="se-cruz" x1="' + cx(i) + '" x2="' + cx(i) + '" y1="' + mt + '" y2="' + (H - mb) + '"/>' +
+        '<title>' + rotMes(m) + (m === G_PARCIAL ? ' (parcial)' : '') + ': ' + num(s.ing[i]) + ' ingresados · ' + num(s.fin[i]) +
+        ' finalizados · saldo ' + (saldo[i] > 0 ? '+' : saldo[i] < 0 ? '−' : '') + num(Math.abs(saldo[i])) + '</title></g>');
+    });
+    caja.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Ingresados y finalizados en barras y saldo en línea, por mes, de ' +
+      mesLargo(desde) + ' a ' + mesLargo(hasta) + ', en una sola escala. Los valores están en la tabla de datos.">' + svg.join('') + '</svg>';
+    tablaDe($('ges-serie-tabla'), 'Ver tabla de datos', ['Mes', 'Ingresados', 'Finalizados', 'Saldo (ingresados − finalizados)'],
+      s.meses.map(function (m, i) {
+        return [rotMes(m), num(s.ing[i]), num(s.fin[i]), (saldo[i] > 0 ? '+' : saldo[i] < 0 ? '−' : '') + num(Math.abs(saldo[i]))];
+      }).reverse());
+  }
+  var COLOR_SALDO = '--primario-darken-1';   // como «Carga de trabajo»; validada con las barras (púrpura, verde azulado)
+
+  // Gestión de Convenios: segmentador «Otorgante» (botones, uno a la vez) y
+  // tres gráficos: vigentes por SEREMI, vencimientos por trimestre y monto
+  // por tipo de otorgante.
+  var tipoConvenio = null;   // null = todos
+  var varConvenios = 'n';    // 'n' o 'monto', para «Vigentes por SEREMI»
+  var COLOR_TIPO = ['--primario-darken-1', '--chart-2', '--contrast-base'];   // validada: azul, verde azulado, índigo   // en el orden fijo de x.tipos (alfabético)
+  function construirFiltroTipo() {
+    var tipos = AGG.convenios(D, { region: null, materias: null }).tipos;
+    $('cv-tipo-filtro').innerHTML = '<span class="chip-rot">Otorgante:</span>' + ['Todos'].concat(tipos).map(function (t) {
+      return '<button type="button" data-tipo="' + esc(t) + '">' + esc(t) + '</button>';
+    }).join('');
+    $('cv-tipo-filtro').addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-tipo]');
+      if (!b) return;
+      tipoConvenio = b.getAttribute('data-tipo') === 'Todos' ? null : b.getAttribute('data-tipo');
+      pintarConvenios();
+      $('cv-tipo-filtro').querySelector('[data-tipo="' + b.getAttribute('data-tipo') + '"]').focus();
+    });
+    $('cv-barras-var').addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-var]');
+      if (!b) return;
+      varConvenios = b.getAttribute('data-var');
+      pintarConvenios();
+      $('cv-barras-var').querySelector('[data-var="' + varConvenios + '"]').focus();
+    });
+  }
+  function pintarGraficosConvenios(x) {
+    var corte = x.corte ? ', a ' + fecha(x.corte) : '';
+    var otorgante = tipoConvenio ? ' de otorgante ' + tipoConvenio : '';
+    Array.prototype.forEach.call($('cv-tipo-filtro').querySelectorAll('button'), function (b) {
+      var t = b.getAttribute('data-tipo');
+      b.setAttribute('aria-pressed', String((t === 'Todos' ? null : t) === tipoConvenio));
+    });
+
+    // ---- Vigentes por SEREMI: las 16 siempre; la elegida, resaltada. Botones
+    //      para medir en número de convenios o en monto (millones de $).
+    var porMonto = varConvenios === 'monto', medir = function (p) { return porMonto ? p.monto : p.n; };
+    Array.prototype.forEach.call($('cv-barras-var').querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-var') === varConvenios));
+    });
+    var tope = Math.max.apply(null, x.porRegion.map(medir)) || 1;
+    $('cv-barras-sub').textContent = (porMonto ? 'Monto de los convenios vigentes, en millones de pesos (MM$)' : 'Convenios vigentes') +
+      otorgante + corte + '. Clic en una SEREMI para filtrarla en todo el panel.';
+    $('cv-barras').classList.toggle('con-sel', filtro.r !== null);
+    $('cv-barras').classList.toggle('cv-monto', porMonto);
+    $('cv-barras').innerHTML = x.porRegion.map(function (p, r) {
+      return '<button type="button" class="barra-fila" data-r="' + r + '" aria-pressed="' + (filtro.r === r) + '" title="' +
+        esc(D.regiones[r].nombre) + ': ' + num(p.n) + ' vigentes, ' + pesos(p.monto) + '">' +
+        '<span class="barra-nom">' + esc(D.regiones[r].nombre) + '</span>' +
+        '<span class="pista"><span class="relleno" style="width:' + (medir(p) / tope * 100).toFixed(1) + '%"></span></span>' +
+        '<span class="barra-val">' + (porMonto ? (p.monto && p.monto < 5e5 ? '< 1' : num(Math.round(p.monto / 1e6))) + ' MM$' : num(p.n)) + '</span></button>';
+    }).join('');
+
+    // ---- Monto vigente por tipo de otorgante (donut; la leyenda es la tabla).
+    var total = x.porTipo.reduce(function (a, p) { return a + p.monto; }, 0), ang = 0, segs = [];
+    x.porTipo.forEach(function (p, k) {
+      var da = total ? p.monto / total * 2 * Math.PI : 0, d = p.monto > 0 ? arcoDonut(92, 62, ang, ang + da) : '';
+      if (d) segs.push('<path class="dn-seg" d="' + d + '" style="fill:var(' + COLOR_TIPO[k] + ')"><title>' + esc(p.tipo) + ': ' +
+        pesos(p.monto) + ' (' + pct(p.monto / total) + ')</title></path>');
+      ang += da;
+    });
+    // Quinta tarjeta de la franja de KPIs: el total ya está en «Monto», así
+    // que el donut va sin cifra al centro; la tabla de al lado es la leyenda.
+    $('cv-kpis').insertAdjacentHTML('beforeend', '<div class="tarjeta cv-otorg" data-sec="cv-tipo">' +
+      '<div class="kpi-rot">Monto vigente por tipo de otorgante</div><div class="cv-otorg-cuerpo"><div class="cv-otorg-dn">' +
+      '<svg viewBox="0 0 200 200" role="img" aria-label="Monto de convenios vigentes por tipo de otorgante. Los valores están en la tabla de al lado.">' +
+      segs.join('') + '</svg></div><table><tbody>' + x.porTipo.map(function (p, k) {
+        return '<tr><td><i class="dn-sw" style="background:var(' + COLOR_TIPO[k] + ')"></i>' + esc(p.tipo) + ' (' + num(p.n) + ')</td><td>' +
+          pesos(p.monto) + '</td><td><b>' + (total ? pct(p.monto / total) : '—') + '</b></td></tr>';
+      }).join('') + '</tbody></table></div></div>');
+  }
+
 
   // ---------------------------------------------- periodo de Gestión de Bienes
   // La página mira un mes (o un tramo de meses) contra el mismo mes (tramo)
   // del año anterior. El selector es un calendario de meses con deslizador,
-  // atajos, vista previa y botón «Aplicar» (elegido entre varias variantes el
+  // vista previa y botón «Aplicar» (elegido entre varias variantes el
   // 10-12-2026). El mes de D.generado está en curso: no es el valor inicial
   // (trampa 1 de CLAUDE.md §3), pero se puede elegir y se rotula «(parcial)».
   var G_MESES = D.gestion.meses.filter(function (k) { return k >= '2020-01' && k <= D.gestion.mes_parcial; });
   var G_PARCIAL = D.generado.slice(0, 7) <= D.gestion.mes_parcial ? D.gestion.mes_parcial : null;
   var G_CERRADO = G_PARCIAL ? G_MESES[G_MESES.length - 2] : D.gestion.mes_parcial;
-  // El deslizador mide 36 rem fijos: con 4 años calendario cada mes ocupa
-  // ~12 px (con los 83 meses desde 2020 eran 6 px, imposibles de atinar).
-  var G_DESLIZ = G_MESES.filter(function (k) { return +k.slice(0, 4) >= +G_MESES[G_MESES.length - 1].slice(0, 4) - 3; });
-  var rangoGes = { desde: G_CERRADO, hasta: G_CERRADO };
-  // gfVista: [año inicial, año final] de las filas a la vista. gfPend: primer
-  // clic de un tramo. gfBorrador: lo elegido y aún no aplicado.
-  var gfVista = null, gfPend = null, gfAbierto = false, gfBorrador = null;
+  var RANGO_GES_DEFECTO = { desde: G_CERRADO.slice(0, 4) + '-01', hasta: G_CERRADO };   // año a la fecha
+  var rangoGes = { desde: RANGO_GES_DEFECTO.desde, hasta: RANGO_GES_DEFECTO.hasta };
+  // Gestión Regularización filtra por periodo con la serie mensual de
+  // «Flujos» (extraer.py, regularizacion_serie). Por defecto el año a la
+  // fecha hasta serie.corte, el último mes con resoluciones, proceso y CBR a
+  // la vez; los meses posteriores no se ofrecen. Sin serie, no hay calendario.
+  var DC_SERIE = D.regularizacion.serie || null;
+  var DC_MESES = DC_SERIE ? DC_SERIE.meses.filter(function (k) { return k <= DC_SERIE.corte; }) : null;
+  var RANGO_DC_DEFECTO = DC_SERIE ? { desde: DC_SERIE.corte.slice(0, 4) + '-01', hasta: DC_SERIE.corte } : null;
+  var rangoDc = RANGO_DC_DEFECTO ? { desde: RANGO_DC_DEFECTO.desde, hasta: RANGO_DC_DEFECTO.hasta } : null;
 
   function mes3(k) { return mesDe(k).slice(0, 3); }
   function mesCorto(k) { return mes3(k) + ' ' + k.slice(0, 4); }
@@ -1670,209 +2008,240 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
     return f(a) + (corto ? '–' : ' a ') + f(b);
   }
   function rotMes(k) { return mesLargo(k) + (k === G_PARCIAL ? ' (parcial)' : ''); }
-  function moverMes(k, n) { return G_MESES[Math.max(0, Math.min(G_MESES.length - 1, G_MESES.indexOf(k) + n))]; }
   function dosDig(i) { return (i < 9 ? '0' : '') + (i + 1); }   // índice 0-11 → '01'…'12'
 
-  var ATAJOS = [['1', 'Último mes'], ['3', 'Últimos 3 meses'], ['6', 'Últimos 6 meses'], ['anio', 'Año a la fecha'], ['12', 'Últimos 12 meses']];
-  function rangoAtajo(c) {
-    return { desde: c === 'anio' ? G_CERRADO.slice(0, 4) + '-01' : moverMes(G_CERRADO, 1 - c), hasta: G_CERRADO };
-  }
-  function rangoCal() { return gfBorrador || rangoGes; }
-  // Todo cambio va al borrador; la página cambia solo con «Aplicar».
-  function cambiarCal(a, b, sinRedibujar) {
-    if (a > b) { var t = a; a = b; b = t; }
-    gfBorrador = { desde: a, hasta: b };
-    if (sinRedibujar) marcarCal(); else pintarFechas();
-  }
-
-  // Años a la vista: una fila por año que toque el tramo. estricto: exactamente
-  // esos (deslizador, atajos, al abrir); si no, se suman a los que ya había,
-  // para que no desaparezca la fila del primer clic. Tope: 4 filas.
-  function vistaPara(r, estricto) {
-    var y0 = +r.desde.slice(0, 4), y1 = +r.hasta.slice(0, 4);
-    if (!estricto && gfVista) { y0 = Math.min(y0, gfVista[0]); y1 = Math.max(y1, gfVista[1]); }
-    return [Math.max(y0, y1 - 3), y1];
-  }
-  function aniosVista() {
-    var v = gfVista || vistaPara(rangoCal(), true), a = [];
-    for (var y = v[0]; y <= v[1]; y++) a.push(y);
-    return a;
-  }
-  // Un solo año: la grilla de calendario (4 × 3). Desde dos: una fila por año.
-  function filasHtml() {
-    var v = aniosVista();
-    return v.map(function (y) { return gridAnio(y, v.length > 1); }).join('');
-  }
-  function gridAnio(anio, fila) {
-    return '<div class="gf-anio"><b>' + anio + '</b><div class="gf-grilla' + (fila ? ' gf-grilla--fila' : '') + '">' + MESES.map(function (m, i) {
-      var k = anio + '-' + dosDig(i);
-      return '<button type="button" data-k="' + k + '"' + (G_MESES.indexOf(k) < 0 ? ' disabled' : '') +
-        ' title="' + rotMes(k) + '">' + m.slice(0, 3) + '</button>';
-    }).join('') + '</div></div>';
-  }
-
-  // Deslizador doble: alMover(desde, hasta) recibe el tramo mientras se arrastra.
-  function htmlDesliz(r) {
-    var n = G_DESLIZ.length - 1;
-    var rango = function (cls, v, rot) {
-      var i = G_DESLIZ.indexOf(v < G_DESLIZ[0] ? G_DESLIZ[0] : v);
-      return '<input type="range" class="' + cls + '" min="0" max="' + n + '" value="' + i + '" aria-label="' + rot + '">';
-    };
-    return '<div class="gf-pista"><span class="gf-relleno"></span>' + rango('gf-a', r.desde, 'Desde') + rango('gf-b', r.hasta, 'Hasta') + '</div>';
-  }
-  function enlazarDesliz(caja, alMover) {
-    var n = G_DESLIZ.length - 1, a$ = caja.querySelector('.gf-a'), b$ = caja.querySelector('.gf-b'), rel = caja.querySelector('.gf-relleno');
-    function dibujar() {
-      var a = +a$.value, b = +b$.value;
-      if (a > b) { var t = a; a = b; b = t; }   // los pulgares se pueden cruzar
-      // El relleno va de centro a centro de los pulgares (1,25 rem de ancho).
-      rel.style.left = 'calc(0.625rem + (100% - 1.25rem) * ' + (a / n) + ')';
-      rel.style.width = 'calc((100% - 1.25rem) * ' + ((b - a) / n) + ')';
-      a$.setAttribute('aria-valuetext', rotMes(G_DESLIZ[+a$.value]));
-      b$.setAttribute('aria-valuetext', rotMes(G_DESLIZ[+b$.value]));
-      return [G_DESLIZ[a], G_DESLIZ[b]];
+  // Calendario de meses (deslizador, filas por año, vista previa y «Aplicar»),
+  // el mismo para cada página que filtra por periodo. o: { cont: id de la caja
+  // donde va, id: id del <details>, meses: los elegibles, en orden, parcial: el
+  // mes en curso o null, rango(): el tramo aplicado, aplicar(desde, hasta),
+  // unMes: true para elegir un solo mes con un clic (sin deslizador ni tramos),
+  // rotulo: el del chip, «Periodo:» si no se da }.
+  function calendarioMeses(o) {
+    // El deslizador mide 36 rem fijos: con 4 años calendario cada mes ocupa
+    // ~12 px (con los 83 meses desde 2020 eran 6 px, imposibles de atinar).
+    var desliz = o.meses.filter(function (k) { return +k.slice(0, 4) >= +o.meses[o.meses.length - 1].slice(0, 4) - 3; });
+    // vista: [año inicial, año final] de las filas a la vista. pend: primer
+    // clic de un tramo. borrador: lo elegido y aún no aplicado.
+    var vista = null, pend = null, abierto = false, borrador = null;
+    function rot(k) { return mesLargo(k) + (k === o.parcial ? ' (parcial)' : ''); }
+    function rangoCal() { return borrador || o.rango(); }
+    // Todo cambio va al borrador; la página cambia solo con «Aplicar».
+    function cambiarCal(a, b, sinRedibujar) {
+      if (a > b) { var t = a; a = b; b = t; }
+      borrador = { desde: a, hasta: b };
+      if (sinRedibujar) marcarCal(); else pintarFechas();
     }
-    function mover() { var p = dibujar(); alMover(p[0], p[1]); }
-    a$.addEventListener('input', mover);
-    b$.addEventListener('input', mover);
-    dibujar();
-  }
 
-  // Marca en el lugar (sin rehacer el control, para no cortar un arrastre)
-  // el tramo elegido o, con el cursor encima tras el primer clic, el que se
-  // está por elegir. Si cambiaron los años a la vista, rehace solo las filas.
-  function marcarCal(hover) {
-    var cal = $('gf-cal');
-    if (!cal) return;
-    var r = rangoCal(), a = r.desde, b = r.hasta;
-    if (hover) { a = gfPend < hover ? gfPend : hover; b = gfPend < hover ? hover : gfPend; }
-    var filas = cal.querySelector('.gf-anios'), v = aniosVista();
-    if (filas.getAttribute('data-vista') !== v.join()) {
-      filas.innerHTML = filasHtml();
-      filas.setAttribute('data-vista', v.join());
-      var primero = +G_MESES[0].slice(0, 4), ultimo = +G_MESES[G_MESES.length - 1].slice(0, 4);
-      var ant = cal.querySelector('[data-vista-mover="-1"]'), sig = cal.querySelector('[data-vista-mover="1"]');
-      ant.textContent = '‹ ' + (v[0] - 1); ant.disabled = v[0] <= primero;
-      sig.textContent = (v[v.length - 1] + 1) + ' ›'; sig.disabled = v[v.length - 1] >= ultimo;
+    // Años a la vista: una fila por año que toque el tramo. estricto: exactamente
+    // esos (deslizador, al abrir); si no, se suman a los que ya había, para que
+    // no desaparezca la fila del primer clic. Tope: 4 filas.
+    function vistaPara(r, estricto) {
+      var y0 = +r.desde.slice(0, 4), y1 = +r.hasta.slice(0, 4);
+      if (!estricto && vista) { y0 = Math.min(y0, vista[0]); y1 = Math.max(y1, vista[1]); }
+      return [Math.max(y0, y1 - 3), y1];
     }
-    cal.classList.toggle('gf-previando', !!hover);
-    Array.prototype.forEach.call(cal.querySelectorAll('.gf-grilla button'), function (btn) {
-      var k = btn.getAttribute('data-k');
-      btn.setAttribute('aria-pressed', String(k === a || k === b));
-      btn.classList.toggle('en-rango', k > a && k < b);
-    });
-    Array.prototype.forEach.call(cal.querySelectorAll('[data-atajo]'), function (btn) {
-      var t = rangoAtajo(btn.getAttribute('data-atajo'));
-      btn.setAttribute('aria-pressed', String(t.desde === r.desde && t.hasta === r.hasta));
-    });
-    cal.querySelector('.gf-resumen').textContent = periodo(rangoGes.desde, rangoGes.hasta, true) + (rangoGes.hasta === G_PARCIAL ? ' (parcial)' : '');
-  }
+    function aniosVista() {
+      var v = vista || vistaPara(rangoCal(), true), a = [];
+      for (var y = v[0]; y <= v[1]; y++) a.push(y);
+      return a;
+    }
+    // Un solo año: la grilla de calendario (4 × 3). Desde dos: una fila por año.
+    function filasHtml() {
+      var v = aniosVista();
+      return v.map(function (y) { return gridAnio(y, v.length > 1); }).join('');
+    }
+    function gridAnio(anio, fila) {
+      return '<div class="gf-anio"><b>' + anio + '</b><div class="gf-grilla' + (fila ? ' gf-grilla--fila' : '') + '">' + MESES.map(function (m, i) {
+        var k = anio + '-' + dosDig(i);
+        return '<button type="button" data-k="' + k + '"' + (o.meses.indexOf(k) < 0 ? ' disabled' : '') +
+          ' title="' + rot(k) + '">' + m.slice(0, 3) + '</button>';
+      }).join('') + '</div></div>';
+    }
 
-  // Deslizador arriba y filas abajo: al sumar o quitar un año la caja crece
-  // hacia abajo y el deslizador no se mueve bajo el cursor.
-  function pintarFechas() {
-    var r = rangoCal();
-    if (!gfVista) gfVista = vistaPara(r, true);
-    var v = aniosVista(), primero = +G_MESES[0].slice(0, 4), ultimo = +G_MESES[G_MESES.length - 1].slice(0, 4);
-    $('ges-fechas').innerHTML = '<details class="ges-combo" id="gf-cal"' + (gfAbierto ? ' open' : '') + '><summary>' + ico('calendario') +
-      '<span class="chip-rot">Periodo:</span><span class="gf-resumen"></span>' + ico('flecha', 'chip-flecha') + '</summary>' +
-      '<div class="ges-combo-lista gf-cal">' +
-      '<div class="grupo-var gf-atajos" role="group" aria-label="Atajos">' + ATAJOS.map(function (x) {
-        return '<button type="button" data-atajo="' + x[0] + '">' + x[1] + '</button>';
-      }).join('') + '</div>' +
-      '<div class="gf-cal-desliz"><span class="gf-ayuda">Arrastra para elegir el tramo (desde enero de ' + G_DESLIZ[0].slice(0, 4) +
-      '); se agrega una fila por cada año que toque.</span>' + htmlDesliz(r) + '</div>' +
-      '<div class="gf-filas-cab"><button type="button" class="gf-btn" data-vista-mover="-1" aria-label="Mostrar el año anterior"' +
-      (v[0] <= primero ? ' disabled' : '') + '>‹ ' + (v[0] - 1) + '</button>' +
-      '<button type="button" class="gf-btn" data-vista-mover="1" aria-label="Mostrar el año siguiente"' +
-      (v[v.length - 1] >= ultimo ? ' disabled' : '') + '>' + (v[v.length - 1] + 1) + ' ›</button></div>' +
-      '<div class="gf-anios" data-vista="' + v.join() + '">' + filasHtml() + '</div>' +
-      '<p class="gf-ayuda">' + (gfPend ? 'Ahora el mes final (el mismo, para uno solo).' : 'Un clic: un mes. Otro clic: el tramo entre los dos.') +
-      ' Esc o clic afuera para cancelar.</p>' +
-      '<div class="gf-cal-pie"><button type="button" class="gf-btn" data-accion="cancelar">Cancelar</button>' +
-      '<button type="button" class="gf-btn gf-btn--pri" data-accion="aplicar">Aplicar</button></div>' +
-      '</div></details>';
-    enlazarCal();
-  }
-  function enlazarCal() {
-    var cal = $('gf-cal');
-    marcarCal();
-    cal.addEventListener('toggle', function () {
-      // Al abrir (no al repintar abierto) el borrador parte del tramo vigente.
-      if (cal.open && !gfAbierto) {
-        gfBorrador = { desde: rangoGes.desde, hasta: rangoGes.hasta };
-        gfVista = vistaPara(rangoGes, true);
+    // Deslizador doble: alMover(desde, hasta) recibe el tramo mientras se arrastra.
+    function htmlDesliz(r) {
+      var n = desliz.length - 1;
+      var rango = function (cls, v, rotulo) {
+        var i = desliz.indexOf(v < desliz[0] ? desliz[0] : v);
+        return '<input type="range" class="' + cls + '" min="0" max="' + n + '" value="' + i + '" aria-label="' + rotulo + '">';
+      };
+      return '<div class="gf-pista"><span class="gf-relleno"></span>' + rango('gf-a', r.desde, 'Desde') + rango('gf-b', r.hasta, 'Hasta') + '</div>';
+    }
+    function enlazarDesliz(caja, alMover) {
+      var n = desliz.length - 1, a$ = caja.querySelector('.gf-a'), b$ = caja.querySelector('.gf-b'), rel = caja.querySelector('.gf-relleno');
+      function dibujar() {
+        var a = +a$.value, b = +b$.value;
+        if (a > b) { var t = a; a = b; b = t; }   // los pulgares se pueden cruzar
+        // El relleno va de centro a centro de los pulgares (1,25 rem de ancho).
+        rel.style.left = 'calc(0.625rem + (100% - 1.25rem) * ' + (a / n) + ')';
+        rel.style.width = 'calc((100% - 1.25rem) * ' + ((b - a) / n) + ')';
+        a$.setAttribute('aria-valuetext', rot(desliz[+a$.value]));
+        b$.setAttribute('aria-valuetext', rot(desliz[+b$.value]));
+        return [desliz[a], desliz[b]];
       }
-      gfAbierto = cal.open;
-      if (!cal.open) { gfPend = null; gfBorrador = null; gfVista = vistaPara(rangoGes, true); }
+      function mover() { var p = dibujar(); alMover(p[0], p[1]); }
+      a$.addEventListener('input', mover);
+      b$.addEventListener('input', mover);
+      dibujar();
+    }
+
+    // Marca en el lugar (sin rehacer el control, para no cortar un arrastre)
+    // el tramo elegido o, con el cursor encima tras el primer clic, el que se
+    // está por elegir. Si cambiaron los años a la vista, rehace solo las filas.
+    function marcarCal(hover) {
+      var cal = $(o.id);
+      if (!cal) return;
+      var r = rangoCal(), a = r.desde, b = r.hasta, apl = o.rango();
+      if (hover) { a = pend < hover ? pend : hover; b = pend < hover ? hover : pend; }
+      var filas = cal.querySelector('.gf-anios'), v = aniosVista();
+      if (filas.getAttribute('data-vista') !== v.join()) {
+        filas.innerHTML = filasHtml();
+        filas.setAttribute('data-vista', v.join());
+        var primero = +o.meses[0].slice(0, 4), ultimo = +o.meses[o.meses.length - 1].slice(0, 4);
+        var ant = cal.querySelector('[data-vista-mover="-1"]'), sig = cal.querySelector('[data-vista-mover="1"]');
+        ant.textContent = '‹ ' + (v[0] - 1); ant.disabled = v[0] <= primero;
+        sig.textContent = (v[v.length - 1] + 1) + ' ›'; sig.disabled = v[v.length - 1] >= ultimo;
+      }
+      cal.classList.toggle('gf-previando', !!hover);
+      Array.prototype.forEach.call(cal.querySelectorAll('.gf-grilla button'), function (btn) {
+        var k = btn.getAttribute('data-k');
+        btn.setAttribute('aria-pressed', String(k === a || k === b));
+        btn.classList.toggle('en-rango', k > a && k < b);
+      });
+      cal.querySelector('.gf-resumen').textContent = periodo(apl.desde, apl.hasta, true) + (apl.hasta === o.parcial ? ' (parcial)' : '');
+    }
+
+    // Deslizador arriba y filas abajo: al sumar o quitar un año la caja crece
+    // hacia abajo y el deslizador no se mueve bajo el cursor.
+    function pintarFechas() {
+      var r = rangoCal();
+      if (!vista) vista = vistaPara(r, true);
+      var v = aniosVista(), primero = +o.meses[0].slice(0, 4), ultimo = +o.meses[o.meses.length - 1].slice(0, 4);
+      $(o.cont).innerHTML = '<details class="ges-combo" id="' + o.id + '"' + (abierto ? ' open' : '') + '><summary>' + ico('calendario') +
+        '<span class="chip-rot">' + (o.rotulo || 'Periodo:') + '</span><span class="gf-resumen"></span>' + ico('flecha', 'chip-flecha') + '</summary>' +
+        '<div class="ges-combo-lista gf-cal">' +
+        (o.unMes ? '' : '<div class="gf-cal-desliz"><span class="gf-ayuda">Arrastra para elegir el tramo (desde enero de ' + desliz[0].slice(0, 4) +
+        '); se agrega una fila por cada año que toque.</span>' + htmlDesliz(r) + '</div>') +
+        '<div class="gf-filas-cab"><button type="button" class="gf-btn" data-vista-mover="-1" aria-label="Mostrar el año anterior"' +
+        (v[0] <= primero ? ' disabled' : '') + '>‹ ' + (v[0] - 1) + '</button>' +
+        '<button type="button" class="gf-btn" data-vista-mover="1" aria-label="Mostrar el año siguiente"' +
+        (v[v.length - 1] >= ultimo ? ' disabled' : '') + '>' + (v[v.length - 1] + 1) + ' ›</button></div>' +
+        '<div class="gf-anios" data-vista="' + v.join() + '">' + filasHtml() + '</div>' +
+        (o.unMes ? '' : '<p class="gf-ayuda">' + (pend ? 'Ahora el mes final (el mismo, para uno solo).' : 'Un clic: un mes. Otro clic: el tramo entre los dos.') +
+        ' Esc o clic afuera para cancelar.</p>' +
+        '<div class="gf-cal-pie"><button type="button" class="gf-btn" data-accion="cancelar">Cancelar</button>' +
+        '<button type="button" class="gf-btn gf-btn--pri" data-accion="aplicar">Aplicar</button></div>') +
+        '</div></details>';
+      enlazarCal();
+    }
+    function enlazarCal() {
+      var cal = $(o.id);
       marcarCal();
-    });
-    cal.querySelector('.ges-combo-lista').addEventListener('click', function (ev) {
-      var b = ev.target.closest('button');
-      if (!b || b.disabled) return;
-      var foco = null, acc = b.getAttribute('data-accion');
-      if (acc === 'cancelar') { cal.open = false; cal.querySelector('summary').focus(); return; }
-      if (acc === 'aplicar') {
-        var r = rangoCal();
-        gfAbierto = false; gfBorrador = null; gfPend = null; gfVista = null;
-        fijarRango(r.desde, r.hasta);
-        $('gf-cal').querySelector('summary').focus();
-        return;
-      }
-      if (b.hasAttribute('data-vista-mover')) {
-        // ‹ año / año ›: suma una fila; pasado el tope de 4 corre la ventana.
-        var d = +b.getAttribute('data-vista-mover'), vv = aniosVista();
-        gfVista = d < 0 ? [vv[0] - 1, Math.min(vv[vv.length - 1], vv[0] + 2)] : [Math.max(vv[0], vv[vv.length - 1] - 2), vv[vv.length - 1] + 1];
+      cal.addEventListener('toggle', function () {
+        // Al abrir (no al repintar abierto) el borrador parte del tramo vigente.
+        if (cal.open && !abierto) {
+          borrador = { desde: o.rango().desde, hasta: o.rango().hasta };
+          vista = vistaPara(o.rango(), true);
+        }
+        abierto = cal.open;
+        if (!cal.open) { pend = null; borrador = null; vista = vistaPara(o.rango(), true); }
         marcarCal();
-        if (!b.disabled) b.focus();
-        return;
-      }
-      if (b.hasAttribute('data-atajo')) {
-        var t = rangoAtajo(b.getAttribute('data-atajo'));
-        gfPend = null; gfVista = vistaPara(t, true);
-        foco = '[data-atajo="' + b.getAttribute('data-atajo') + '"]';
-        cambiarCal(t.desde, t.hasta);
-      } else {
+      });
+      cal.querySelector('.ges-combo-lista').addEventListener('click', function (ev) {
+        var b = ev.target.closest('button');
+        if (!b || b.disabled) return;
+        var acc = b.getAttribute('data-accion');
+        if (acc === 'cancelar') { cal.open = false; cal.querySelector('summary').focus(); return; }
+        if (acc === 'aplicar') {
+          var r = rangoCal();
+          abierto = false; borrador = null; pend = null; vista = null;
+          o.aplicar(r.desde < r.hasta ? r.desde : r.hasta, r.desde < r.hasta ? r.hasta : r.desde);
+          $(o.id).querySelector('summary').focus();
+          return;
+        }
+        if (b.hasAttribute('data-vista-mover')) {
+          // ‹ año / año ›: suma una fila; pasado el tope de 4 corre la ventana.
+          var d = +b.getAttribute('data-vista-mover'), vv = aniosVista();
+          vista = d < 0 ? [vv[0] - 1, Math.min(vv[vv.length - 1], vv[0] + 2)] : [Math.max(vv[0], vv[vv.length - 1] - 2), vv[vv.length - 1] + 1];
+          marcarCal();
+          if (!b.disabled) b.focus();
+          return;
+        }
         var k = b.getAttribute('data-k');
-        foco = '[data-k="' + k + '"]';
-        gfVista = vistaPara({ desde: k, hasta: k }, false);
-        if (gfPend) { var a = gfPend; gfPend = null; cambiarCal(a, k); }
-        else { gfPend = k; cambiarCal(k, k); }
-      }
-      var nb = $('gf-cal').querySelector(foco);
-      if (nb && !nb.disabled) nb.focus();
-    });
-    var anios = cal.querySelector('.gf-anios');
-    anios.addEventListener('mouseover', function (ev) {
-      var b = ev.target.closest('button[data-k]');
-      if (gfPend && b && !b.disabled) marcarCal(b.getAttribute('data-k'));
-    });
-    anios.addEventListener('mouseleave', function () { marcarCal(); });
-    enlazarDesliz(cal.querySelector('.gf-cal-desliz'), function (a, b) {
-      gfPend = null; gfVista = vistaPara({ desde: a, hasta: b }, true);
-      cambiarCal(a, b, true);
-    });
-  }
+        if (o.unMes) {   // un clic elige el mes y cierra
+          abierto = false; borrador = null; pend = null; vista = null;
+          o.aplicar(k, k);
+          $(o.id).querySelector('summary').focus();
+          return;
+        }
+        vista = vistaPara({ desde: k, hasta: k }, false);
+        if (pend) { var a = pend; pend = null; cambiarCal(a, k); }
+        else { pend = k; cambiarCal(k, k); }
+        var nb = $(o.id).querySelector('[data-k="' + k + '"]');
+        if (nb && !nb.disabled) nb.focus();
+      });
+      var anios = cal.querySelector('.gf-anios');
+      anios.addEventListener('mouseover', function (ev) {
+        var b = ev.target.closest('button[data-k]');
+        if (pend && b && !b.disabled) marcarCal(b.getAttribute('data-k'));
+      });
+      anios.addEventListener('mouseleave', function () { marcarCal(); });
+      if (!o.unMes) enlazarDesliz(cal.querySelector('.gf-cal-desliz'), function (a, b) {
+        pend = null; vista = vistaPara({ desde: a, hasta: b }, true);
+        cambiarCal(a, b, true);
+      });
+    }
 
-  function fijarRango(a, b) {
-    if (a > b) { var t = a; a = b; b = t; }
-    rangoGes = { desde: a, hasta: b };
-    pintarFechas();
-    pintarGestion();
-  }
-  function construirFechasGestion() {
     // Un clic afuera cierra el calendario (isConnected: el clic que lo
     // repinta deja el botón original fuera del documento). Esc también.
     document.addEventListener('click', function (ev) {
-      var cal = $('gf-cal');
+      var cal = $(o.id);
       if (cal && cal.open && ev.target.isConnected && !cal.contains(ev.target)) cal.open = false;
     });
     document.addEventListener('keydown', function (ev) {
-      var cal = $('gf-cal');
+      var cal = $(o.id);
       if (ev.key === 'Escape' && cal && cal.open) { cal.open = false; cal.querySelector('summary').focus(); }
     });
-    pintarFechas();
+    return {
+      pintar: function () { borrador = null; pend = null; pintarFechas(); },
+      cerrar: function () { var cal = $(o.id); if (cal) cal.open = false; }
+    };
   }
+
+  function fijarRango(a, b) {
+    rangoGes = { desde: a, hasta: b };
+    calGes.pintar();
+    pintarGestion();
+    mostrarReset();
+  }
+  function periodoCambiado() {
+    return pagina === 'gestion' ? rangoGes.desde !== RANGO_GES_DEFECTO.desde || rangoGes.hasta !== RANGO_GES_DEFECTO.hasta
+      : pagina === 'dcpr' && rangoDc ? rangoDc.desde !== RANGO_DC_DEFECTO.desde || rangoDc.hasta !== RANGO_DC_DEFECTO.hasta
+      : pagina === 'cdc' ? mesCdc !== D.cdc.meses.length - 1
+      : false;
+  }
+  function mostrarReset() {
+    $('f-reset').hidden = filtro.r === null && !periodoCambiado();
+  }
+  var calGes = null, calDc = null, calCdc = null;
+  function construirFechasGestion() {
+    calGes = calendarioMeses({ cont: 'ges-fechas', id: 'gf-cal', meses: G_MESES, parcial: G_PARCIAL,
+      rango: function () { return rangoGes; }, aplicar: fijarRango });
+    calGes.pintar();
+    // Gestión Regularización, con la serie mensual de «Flujos».
+    if (DC_MESES) {
+      calDc = calendarioMeses({ cont: 'dc-fechas', id: 'dc-cal', meses: DC_MESES, parcial: null,
+        rango: function () { return rangoDc; },
+        aplicar: function (a, b) { rangoDc = { desde: a, hasta: b }; calDc.pintar(); pintarDcpr(); mostrarReset(); } });
+      calDc.pintar();
+    }
+    // CDC: un solo mes (las barras); por defecto el último.
+    calCdc = calendarioMeses({ cont: 'cdc-fechas', id: 'cdc-cal', meses: D.cdc.meses, parcial: null, unMes: true, rotulo: 'Mes:',
+      rango: function () { var k = D.cdc.meses[mesCdc]; return { desde: k, hasta: k }; },
+      aplicar: function (k) { mesCdc = D.cdc.meses.indexOf(k); calCdc.pintar(); pintarCdc(); mostrarReset(); } });
+    calCdc.pintar();
+  }
+
 
   // ------------------------------------------------------------ gestión DCPR
   // Cifras acumuladas en 2026 del informe mensual del DCPR. La variación es lo
@@ -1885,18 +2254,20 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
 
   function pintarDcpr() {
     var x = AGG.dcpr(D, filtro.r);
-    var g = D.regularizacion, y = AGG.regularizacion(D, filtro.r);
+    var g = D.regularizacion, y = AGG.regularizacion(D, filtro.r, rangoDc);
+    // Las cifras de «Flujos» siguen el «Periodo» (rangoDc), contra el
+    // mismo tramo del año anterior. Sin serie mensual, el año a la fecha.
+    var R = rangoDc || { desde: g.corteResol.slice(0, 4) + '-01', hasta: g.corteResol };
+    var menos12 = function (k) { return (+k.slice(0, 4) - 1) + k.slice(4); };
+    var per = periodo(R.desde, R.hasta, true), perAnt = periodo(menos12(R.desde), menos12(R.hasta), true);
 
     // Tarjetas de títulos y tramitadas, de la fuente de siempre (el semáforo
     // de la matriz sigue viviendo acá, sin cambios); las otras cinco son del
     // sub-panel «Flujos», un dataset aparte sin relación con el semáforo.
-    function anioDe(k) { return k ? k.slice(0, 4) : null; }
-    // Cada tarjeta de «Flujos» dice su mes: puede ir atrás del corte de la
-    // página (ver corteDcpr).
-    function piePeriodo(corte, corteAnt, medida) {
-      return '<div class="kpi-pie">' + (corteAnt
-        ? 'vs. mismo periodo ' + anioDe(corteAnt) + ': ' + celdaVar(medida.variacion)
-        : 'sin dato de ' + (anioDe(corte) - 1) + ' con qué comparar') + '</div>';
+    function piePeriodo(medida, sentido, rotAnt) {
+      return '<div class="kpi-pie">' + (medida.anterior === null || medida.anterior === undefined
+        ? 'sin dato de ' + (rotAnt || perAnt) + ' con qué comparar'
+        : 'vs. ' + (rotAnt || perAnt) + ': ' + celdaVar(medida.variacion, null, sentido)) + '</div>';
     }
     // Ingresados sale del panel «A · Nuevos ingresos» de la fuente principal
     // (no de Flujos: ese nombre se repite en un gráfico distinto, más atrasado,
@@ -1907,20 +2278,26 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
     // reutiliza --chart-estado-alerta (ámbar), el más parecido, igual que en
     // Gestión de Bienes. Títulos entregados queda con el color por defecto.
     $('dc-kpis').innerHTML = [
-      ['sube', 'Ingresados', num(ingValor), '', '--chart-3'],
+      ['sube', 'Ingresados', num(ingValor), '<div class="kpi-pie">' + mesCorto(ing.mes) + ' · otra fuente, no sigue el periodo</div>', '--chart-3'],
       ['documento', 'Títulos entregados', num(x.titulos.actual),
-       '<div class="kpi-pie">' + desde(x.titulos) + '</div>'],
-      ['listo', 'Resoluciones positivas (A+B+C) ' + anioDe(g.corteResol), num(y.positivas.actual),
-       piePeriodo(g.corteResol, g.corteResolAnterior, y.positivas), '--exito-darken-3'],
-      ['cerrar', 'Resoluciones negativas (A+B+C) ' + anioDe(g.corteResol), num(y.negativas.actual),
-       piePeriodo(g.corteResol, g.corteResolAnterior, y.negativas), '--error-darken-3'],
-      ['reloj', 'Casos en proceso', num(y.proceso.actual), '', '--chart-estado-alerta'],
-      ['bandera', 'Casos ingresados al CBR ' + anioDe(g.corteCbr), num(y.cbr.actual),
-       piePeriodo(g.corteCbr, g.corteCbrAnterior, y.cbr), '--negro-base']
+       '<div class="kpi-pie">' + desde(x.titulos) + '</div>', null,
+       chispa(D.dcpr.titulos.entregados[0].map(function (_, k) {   // Acumulado mes a mes
+         return D.dcpr.titulos.entregados.reduce(function (a, fila, r) { return a + (filtro.r === null || filtro.r === r ? fila[k] || 0 : 0); }, 0);
+       }))],
+      ['listo', 'Resoluciones positivas (A+B+C) ' + per, num(y.positivas.actual),
+       piePeriodo(y.positivas, 1), '--exito-darken-3'],
+      ['cerrar', 'Resoluciones negativas (A+B+C) ' + per, num(y.negativas.actual),
+       piePeriodo(y.negativas), '--error-darken-3'],
+      ['reloj', 'Casos en proceso a ' + mesCorto(R.hasta), num(y.proceso.actual),
+       piePeriodo(y.proceso, -1, mesCorto(menos12(R.hasta))), '--chart-estado-alerta'],
+      ['bandera', 'Casos ingresados al CBR ' + per, num(y.cbr.actual),
+       piePeriodo(y.cbr, 1), '--negro-base']
     ].map(function (t) {
       var estilo = t[4] ? ' style="color:var(' + t[4] + ')"' : '';
       return '<div class="tarjeta kpi"><div class="kpi-rot">' + ico(t[0], 'ico--22') + t[1] + '</div>' +
-        '<div class="kpi-num"' + estilo + '>' + t[2] + '</div>' + (t[3] || '<div class="kpi-pie"></div>') + '</div>';
+        (t[5] ? '<div class="kpi-fila"><div class="kpi-num"' + estilo + '>' + t[2] + '</div><div class="chispa" title="Títulos entregados acumulados, ' +
+          mesLargo(D.dcpr.meses[0]) + ' a ' + mesLargo(ultimo(D.dcpr.meses)) + '">' + t[5] + '</div></div>'
+          : '<div class="kpi-num"' + estilo + '>' + t[2] + '</div>') + (t[3] || '<div class="kpi-pie"></div>') + '</div>';
     }).join('');
 
     // Resoluciones por SEREMI: un gráfico, no tres — botones para elegir el
@@ -1929,19 +2306,19 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
     Array.prototype.forEach.call($('dc-var').querySelectorAll('button'), function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-var') === varResol));
     });
-    var corte = mesLargo(g.corteResol), corteAnt = g.corteResolAnterior ? mesLargo(g.corteResolAnterior) : null;
+    var hayAnt = y[varResol].anterior !== null;
     $('dc-resol-tit').textContent = VAR_RESOL[varResol] + ' por SEREMI';
-    $('dc-ley-pos').textContent = 'Positivas ' + anioDe(g.corteResol);
-    $('dc-ley-neg').textContent = 'Negativas ' + anioDe(g.corteResol);
-    $('dc-ley-anterior').textContent = corteAnt ? 'Total mismo mes ' + anioDe(g.corteResolAnterior) : 'Sin dato del año anterior';
-    $('dc-resol-sub').textContent = VAR_RESOL[varResol] + ' acumuladas ' + anioDe(g.corteResol) + ' a ' + corte +
+    $('dc-ley-pos').textContent = 'Positivas ' + per;
+    $('dc-ley-neg').textContent = 'Negativas ' + per;
+    $('dc-ley-anterior').textContent = hayAnt ? 'Total ' + perAnt : 'Sin dato del año anterior';
+    $('dc-resol-sub').textContent = VAR_RESOL[varResol] + ' de ' + per +
       ', separadas en positivas y negativas' +
-      (corteAnt ? '; la marca es el total (positivas + negativas) del mismo periodo de ' + anioDe(g.corteResolAnterior) : '') +
+      (hayAnt ? '; la marca es el total (positivas + negativas) de ' + perAnt : '') +
       '. Fuente: «Análisis Resoluciones A, B y C» del DCPR. Haz clic en una SEREMI para filtrarla en todo el panel.';
     // Cada SEREMI: total del tipo (largo de la barra y de la marca) y su
     // parte positiva y negativa (los dos tramos apilados).
     var valoresResol = D.regiones.map(function (reg, r) {
-      var a = AGG.regularizacion(D, r);
+      var a = AGG.regularizacion(D, r, rangoDc);
       return { tot: a[varResol], pos: a[varResol + 'Pos'], neg: a[varResol + 'Neg'] };
     });
     var topeResol = Math.max.apply(null, valoresResol.map(function (v) { return Math.max(v.tot.actual, v.tot.anterior || 0); })) || 1;
@@ -1954,7 +2331,7 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
         ? '<span class="meta-tick meta-tick--ref" style="left:' + Math.min(100, v.tot.anterior / topeResol * 100).toFixed(1) + '%"></span>' : '';
       return '<button type="button" class="barra-fila"' + selResol(r) + ' title="' + esc(reg.nombre) + ': ' + num(v.tot.actual) +
         ' (positivas ' + num(v.pos.actual) + ', negativas ' + num(v.neg.actual) + ')' +
-        ' · ' + anioDe(g.corteResolAnterior) + ': ' + sinDato(v.tot) +
+        ' · ' + perAnt + ': ' + sinDato(v.tot) +
         ' (positivas ' + sinDato(v.pos) + ', negativas ' + sinDato(v.neg) + ')">' +
         '<span class="barra-nom">' + esc(reg.nombre) + '</span>' +
         '<span class="pista pista--apilada">' +
@@ -1967,30 +2344,30 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
     // Vista de tabla del mismo gráfico (ESTANDAR-VISUALIZACION.md §4): los
     // tres tipos juntos, a diferencia del gráfico que muestra uno a la vez.
     var filasResol = regiones().map(function (r) {
-      var f = AGG.regularizacion(D, r);
+      var f = AGG.regularizacion(D, r, rangoDc);
       return [esc(D.regiones[r].nombre),
-              num(f.resA.actual), f.resA.anterior === null ? '—' : celdaVar(f.resA.variacion),
-              num(f.resB.actual), f.resB.anterior === null ? '—' : celdaVar(f.resB.variacion),
-              num(f.resC.actual), f.resC.anterior === null ? '—' : celdaVar(f.resC.variacion)];
+              num(f.resA.actual), f.resA.anterior === null ? '—' : celdaVar(f.resA.variacion, null, 1),
+              num(f.resB.actual), f.resB.anterior === null ? '—' : celdaVar(f.resB.variacion, null, 1),
+              num(f.resC.actual), f.resC.anterior === null ? '—' : celdaVar(f.resC.variacion, null, 1)];
     });
     if (filtro.r === null) {
-      filasResol.push(['<b>Total país</b>', num(y.resA.actual), y.resA.anterior === null ? '—' : celdaVar(y.resA.variacion),
-        num(y.resB.actual), y.resB.anterior === null ? '—' : celdaVar(y.resB.variacion),
-        num(y.resC.actual), y.resC.anterior === null ? '—' : celdaVar(y.resC.variacion)]);
+      filasResol.push(['<b>Total país</b>', num(y.resA.actual), y.resA.anterior === null ? '—' : celdaVar(y.resA.variacion, null, 1),
+        num(y.resB.actual), y.resB.anterior === null ? '—' : celdaVar(y.resB.variacion, null, 1),
+        num(y.resC.actual), y.resC.anterior === null ? '—' : celdaVar(y.resC.variacion, null, 1)]);
     }
     tablaDe($('dc-resol-tabla'), 'Ver tabla de datos',
-      ['SEREMI', 'Resolución A', 'vs ' + (corteAnt ? anioDe(g.corteResolAnterior) : '—'),
-       'Resolución B', 'vs ' + (corteAnt ? anioDe(g.corteResolAnterior) : '—'),
-       'Resolución C', 'vs ' + (corteAnt ? anioDe(g.corteResolAnterior) : '—')],
+      ['SEREMI', 'Resolución A', 'vs ' + (hayAnt ? perAnt : '—'),
+       'Resolución B', 'vs ' + (hayAnt ? perAnt : '—'),
+       'Resolución C', 'vs ' + (hayAnt ? perAnt : '—')],
       filasResol, true);
 
     // Eficiencia por abogado (Resumen ejecutivo del DCPR): resoluciones A+B+C
     // generadas ÷ abogados de dotación. Una sola serie en azul; la SEREMI sin
     // abogados registrados no tiene razón (sin barra, «sin abogados»).
-    var efi = D.regiones.map(function (reg, r) { return AGG.eficiencia(D, r); });
+    var efi = D.regiones.map(function (reg, r) { return AGG.eficiencia(D, r, rangoDc); });
     var tope = Math.max.apply(null, efi.map(function (e) { return e.razon || 0; })) || 1;
-    var nacional = AGG.eficiencia(D, null);
-    $('dc-efi-sub').textContent = 'Resoluciones A + B + C de ' + anioDe(g.corteResol) + ' a ' + corte +
+    var nacional = AGG.eficiencia(D, null, rangoDc);
+    $('dc-efi-sub').textContent = 'Resoluciones A + B + C de ' + per +
       ' por abogado de dotación (sectorial + convenios' + (g.corteDotacion ? ', corte ' + g.corteDotacion : '') +
       '). Total país: ' + dec(nacional.razon, 1) + ' por abogado. Fuente: resoluciones de «Análisis Resoluciones A, B y C» y dotación del Resumen ejecutivo, ambos del DCPR.';
     $('dc-efi').classList.toggle('con-sel', filtro.r !== null);
@@ -2007,7 +2384,7 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
         '<span class="barra-val">' + val + '</span></button>';
     }).join('');
     var filasEfi = regiones().map(function (r) {
-      var e = AGG.eficiencia(D, r);
+      var e = AGG.eficiencia(D, r, rangoDc);
       return [esc(D.regiones[r].nombre), String(e.abogados)].concat(e.tipos.map(function (t) { return dec(t.razon, 1); }),
         [dec(e.razon, 1)]);
     });
@@ -2095,7 +2472,7 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
   var vistaPresupuesto = 'con_suministros';
   var subtituloPresupuesto = null;          // índice en D.presupuestoSeremi.subtitulos, o null = todos
   var ordenPresupuesto = 'territorial';     // 'territorial' | 'dev' | 'pct'
-  var ORDEN_PRESUPUESTO = { territorial: 'de norte a sur', dev: 'por mayor devengado', pct: 'por mayor ejecución' };
+  var ORDEN_PRESUPUESTO = { territorial: 'de norte a sur', dev: 'por mayor monto devengado', pct: 'por mayor % de ejecución' };
   function nombreSubtitulo(k) {
     var s = D.presupuestoSeremi.subtitulos[k];
     return 'ST' + s.codigo + ' · ' + s.nombre;
@@ -2103,6 +2480,8 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
   function pintarPresupuesto() {
     var ps = D.presupuestoSeremi, x = AGG.presupuestoSeremi(D, filtro.r, vistaPresupuesto);
     var k = subtituloPresupuesto;
+    var ritmo = +ps.corte.slice(5, 7) / 12;
+    $('pr-ley-ritmo').textContent = 'Ritmo lineal (' + +ps.corte.slice(5, 7) + ' de 12 meses: ' + pct(ritmo) + ')';
     $('f-vista').value = vistaPresupuesto;
     Array.prototype.forEach.call($('pr-sg-orden').querySelectorAll('button'), function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-orden') === ordenPresupuesto));
@@ -2119,7 +2498,7 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
     $('pr-kpis').innerHTML = [
       ['moneda', 'Presupuesto vigente', money(t.budget), ambito],
       ['listo', 'Devengado', money(t.dev), 'Corte ' + fecha(ps.corte)],
-      ['bandera', 'Ejecución', pct(t.pct), 'Devengado ÷ presupuesto'],
+      ['bandera', 'Ejecución', pct(t.pct), 'Devengado ÷ presupuesto · ritmo lineal ' + pct(ritmo)],   // Ritmo
       ['reloj', 'Saldo por devengar', money(t.saldo), 'Presupuesto − devengado']
     ].map(function (c) {
       return '<div class="tarjeta kpi"><div class="kpi-rot">' + ico(c[0], 'ico--22') + c[1] + '</div>' +
@@ -2142,7 +2521,8 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
         ', devengado ' + money(f.dev) + ', ejecución ' + pct(f.pct) + ', saldo por devengar ' + money(f.saldo) + '">' +
         '<span class="barra-nom">' + esc(nom) + '</span>' +
         '<span class="pista pista--sg"><span class="sg-ppto" style="width:' + (f.budget / tope * 100).toFixed(1) + '%">' +
-        '<span class="relleno" style="width:' + Math.min(100, (f.pct || 0) * 100).toFixed(1) + '%"></span></span></span>' +
+        '<span class="relleno" style="width:' + Math.min(100, (f.pct || 0) * 100).toFixed(1) + '%"></span></span>' +
+        '<span class="meta-tick meta-tick--umbral" style="left:' + (f.budget / tope * ritmo * 100).toFixed(1) + '%"></span></span>' +
         '<span class="barra-val">' + pct(f.pct) + '<small>' + money(f.budget) + '</small></span></button>';
     }).join('');
 
@@ -2226,7 +2606,8 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
       $('cv-tabla-tramite').innerHTML = '';
       return;
     }
-    var x = AGG.convenios(D, { region: filtro.r === null ? null : D.regiones[filtro.r].codigo, materias: elegidas });
+    var x = AGG.convenios(D, { region: filtro.r === null ? null : D.regiones[filtro.r].codigo, materias: elegidas,
+                               tipos: tipoConvenio ? [tipoConvenio] : null });   // Tipos
     var corte = x.corte ? fecha(x.corte) : null;
 
     var pieCorte = '<div class="kpi-pie">' + (corte ? 'Corte ' + corte : '') + '</div>';
@@ -2235,7 +2616,10 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
       ['moneda', 'Monto Convenio', '', pesos(x.kpi.monto), pieCorte, true],
       ['reloj', 'Convenios en proceso', '', num(x.kpi.tramite), '<div class="kpi-pie">' + (x.kpi.porEstado.length
         ? esc(x.kpi.porEstado.map(function (p) { return num(p.n) + ' ' + p.estado.toLowerCase(); }).join(' · '))
-        : 'Hoja «En trámite»') + '</div>', false]
+        : 'Hoja «En trámite»') + '</div>', false],
+      // Vigentes que vencen en los próximos 3 meses.
+      ['calendario', 'Vencen en 3 meses', '', num(x.kpi.vencen3m), '<div class="kpi-pie">' +
+        (x.kpi.limite3m ? 'Término hasta ' + mesLargo(x.kpi.limite3m.slice(0, 7)) : 'Sin fecha de corte') + '</div>', false]
     ];
     $('cv-kpis').innerHTML = tarjetas.map(function (t) {
       var c = t[2] ? ' kpi-rot--' + t[2] : '';
@@ -2243,6 +2627,8 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
       return '<div class="tarjeta kpi"><div class="kpi-rot' + c + '">' + ico(t[0], 'ico--22') + t[1] + '</div>' +
         '<div class="kpi-num' + n + '">' + t[3] + '</div>' + t[4] + '</div>';
     }).join('');
+
+    pintarGraficosConvenios(x);
 
     // ---- Convenios FT
     Array.prototype.forEach.call($('cv-estado').querySelectorAll('button'), function (b) {
@@ -2304,7 +2690,7 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
     pintarConvenios();
     pintarPresupuesto();
     pintarAviso();
-    $('f-reset').hidden = filtro.r === null;
+    mostrarReset();
     guardarUrl();
     $('f-cuenta').textContent = filtro.r === null ? '' : '1';
     $('i-filtros').innerHTML = '<b>Filtro:</b> ' + esc(seremiNombre());
@@ -2329,15 +2715,21 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
     $('ges-filtro').hidden = pagina !== 'gestion';
     if (pagina !== 'gestion') $('ges-filtro').removeAttribute('open');
     $('ges-fechas').hidden = pagina !== 'gestion';
-    if (pagina !== 'gestion' && $('gf-cal')) $('gf-cal').open = false;
+    $('dc-fechas').hidden = pagina !== 'dcpr' || !DC_MESES;
+    if (pagina !== 'gestion' && calGes) calGes.cerrar();
+    if (pagina !== 'dcpr' && calDc) calDc.cerrar();
+    $('cdc-fechas').hidden = pagina !== 'cdc';
+    if (pagina !== 'cdc' && calCdc) calCdc.cerrar();
     // El combo de Materia solo sirve en Gestión de Convenios, mismo patrón.
     $('mat-filtro').hidden = pagina !== 'convenios';
+    $('cv-tipo-filtro').hidden = pagina !== 'convenios';
     if (pagina !== 'convenios') $('mat-filtro').removeAttribute('open');
     // Y el de Subtítulo, solo en Presupuesto.
     $('pr-st-filtro').hidden = pagina !== 'presupuesto';
     $('pr-vista-filtro').hidden = pagina !== 'presupuesto';
     pintarSello();
     pintarAviso();
+    mostrarReset();
     guardarUrl();
     // El lector de pantalla anuncia la página nueva (su aria-label) y el
     // teclado sigue desde ahí, no desde el menú.
@@ -2369,7 +2761,14 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
     pintar();
   });
   $('f-reset').addEventListener('click', function () {
-    filtro.r = null; $('f-seremi').value = ''; pintar();
+    filtro.r = null; $('f-seremi').value = '';
+    rangoGes = { desde: RANGO_GES_DEFECTO.desde, hasta: RANGO_GES_DEFECTO.hasta };
+    if (rangoDc) rangoDc = { desde: RANGO_DC_DEFECTO.desde, hasta: RANGO_DC_DEFECTO.hasta };
+    calGes.pintar();
+    if (calDc) calDc.pintar();
+    mesCdc = D.cdc.meses.length - 1;
+    calCdc.pintar();
+    pintar();
   });
   // Clic en una barra de SEREMI (CDC, DCPR): elige esa SEREMI; otro clic la suelta.
   document.addEventListener('click', function (ev) {
@@ -2421,7 +2820,7 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
      'Trámites de ' + FUENTE_BIENES.nombre + ': ' + D.gestion.tramites.map(function (t) { return t.nombre; }).join(', ') +
      (D.gestion.origen === 'autorizaciones'
        ? '. Una fila por expediente, por la región del inmueble; un finalizado sin fecha de término sale en la fecha de su última actualización, como en la fuente. Ingresados y finalizados son flujo del periodo (se suman); el stock es el saldo de casos abiertos (ingresados menos finalizados), acumulado'
-       : '. «Ventas por Propuesta Pública» incluye Concesión por propuesta pública. Ingresados y finalizados son flujo del periodo (se suman); el stock es el saldo de casos abiertos (ingresados menos bajas), acumulado') + ' desde el inicio de la serie, no solo del periodo elegido. La página muestra el mes (o tramo de meses) elegido en «Periodo», por defecto el último mes cerrado, contra el mismo mes (o tramo) del año anterior, nunca contra el mes previo. El mes en curso se puede elegir, pero va rotulado «(parcial)»: comparado con un mes completo del año anterior siempre parece una caída. El rezago es una cota, no un conteo exacto: casos que ya estaban en trámite al 31-12-2025 y que al corte siguen sin resolver, calculado como el stock a esa fecha menos las bajas posteriores (sin bajar de cero), suponiendo que las bajas cierran primero lo más antiguo. El semáforo de la matriz usa finalizados del año a la fecha contra el mismo tramo del año anterior, siempre con los trámites completos, sin importar el filtro de la página. Alerta bajo ' +
+       : '. «Ventas por Propuesta Pública» incluye Concesión por propuesta pública. Ingresados y finalizados son flujo del periodo (se suman); el stock es el saldo de casos abiertos (ingresados menos bajas), acumulado') + ' desde el inicio de la serie, no solo del periodo elegido. La página muestra el mes (o tramo de meses) elegido en «Periodo», por defecto el año a la fecha (de enero al último mes cerrado), contra el mismo mes (o tramo) del año anterior, nunca contra el mes previo. El mes en curso se puede elegir, pero va rotulado «(parcial)»: comparado con un mes completo del año anterior siempre parece una caída. El rezago es una cota, no un conteo exacto: casos que ya estaban en trámite al 31-12-2025 y que al corte siguen sin resolver, calculado como el stock a esa fecha menos las bajas posteriores (sin bajar de cero), suponiendo que las bajas cierran primero lo más antiguo. El semáforo de la matriz usa finalizados del año a la fecha contra el mismo tramo del año anterior, siempre con los trámites completos, sin importar el filtro de la página. Alerta bajo ' +
      dec(AGG.REGLAS.caidaMes * 100, 0) + ' % y crítico bajo ' + dec(AGG.REGLAS.caidaMesFuerte * 100, 0) + ' %.'],
     ['Presupuesto por SEREMI · ejecución y saldo por devengar',
      'Página 7 del Panel Presupuestario del Departamento de Presupuesto: presupuesto vigente, devengado, ejecución (devengado ÷ presupuesto) y saldo por devengar (presupuesto − devengado) de cada SEREMI, en M$, al corte financiero que publica la fuente. Alcance: ST21 solo comisiones de servicio, ST22, ST24 sin gastos en personal y ST29. Dos vistas, como en la fuente: con y sin contratos de suministro. La ejecución de un total sale de las sumas, no del promedio de las regiones. Sin serie mensual ni meta: no entra al semáforo; en la matriz del Resumen va como informativa. La fuente declara estas cifras sujetas a conciliación.'],
@@ -2430,7 +2829,7 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
     ['Gestión Regularización · Ingresados',
      'Panel «A · Nuevos ingresos» de la misma fuente principal del DCPR (no del sub-panel «Flujos»: ahí hay un gráfico con el mismo nombre, pero es otro dataset y va más atrasado). Es el total de expedientes ingresados ese mes — no un acumulado en el año — y no se compara con el año anterior.'],
     ['Gestión Regularización · resoluciones, proceso y CBR',
-     'Del sub-panel «Flujos» de esa misma página (un dataset aparte, sin relación con el de títulos, tramitadas e ingresados de arriba): resoluciones positivas y negativas (suma de los tipos A, B y C), casos en proceso y casos ingresados al CBR. Resoluciones y CBR son flujo del año a la fecha, comparado contra el mismo tramo del año anterior; casos en proceso es una foto al corte (el saldo de expedientes abiertos), comparada contra la misma foto del año anterior, no algo que se sume. El gráfico «Resoluciones por SEREMI» desglosa cada tipo (A, B y C: positivas más negativas), uno a la vez, con la marca del mismo mes del año anterior sobre cada barra; su tabla trae los tres juntos. Ninguna de estas cifras entra al semáforo ni a las alertas del Resumen.'],
+     'Del sub-panel «Flujos» de esa misma página (un dataset aparte, sin relación con el de títulos, tramitadas e ingresados de arriba): resoluciones positivas y negativas (suma de los tipos A, B y C), casos en proceso y casos ingresados al CBR. Resoluciones y CBR son flujo del periodo elegido en «Periodo» (por defecto el año a la fecha), comparado contra el mismo tramo del año anterior; casos en proceso es una foto al último mes del periodo (el saldo de expedientes abiertos), comparada contra la misma foto del año anterior, no algo que se sume. Ingresados y títulos entregados vienen de otra parte del informe y no siguen el periodo. El gráfico «Resoluciones por SEREMI» desglosa cada tipo (A, B y C: positivas más negativas), uno a la vez, con la marca del mismo mes del año anterior sobre cada barra; su tabla trae los tres juntos. Ninguna de estas cifras entra al semáforo ni a las alertas del Resumen.'],
     ['Gestión de Convenios · vigentes, monto y en trámite',
      'Base_Convenios.xlsx (planilla de UPCG, sincronizada por OneDrive; el enlace de SharePoint exige inicio de sesión institucional, así que no se lee por URL como las demás fuentes). Es una foto a la fecha de la planilla, sin serie mensual: no entra al semáforo ni a las alertas. La hoja «Convenios FT» guarda una foto por mes (columna «Fecha corte»): el panel usa solo la más reciente. «Convenios vigentes» y su monto salen de esa foto con Estado = Vigente; «Convenios en proceso» es el total de la hoja «En trámite» tras el filtro, desglosado por su columna ESTADO (En trámite, Detenido, Suscrito sin acto). La SEREMI sale de «Región/División» (Convenios FT) o de «RESPONSABLE MBN» (En trámite, buscando el nombre de la región dentro del texto: «Seremi Los Lagos», «DCPR - Seremi O\'Higgins»); las filas de alcance nacional (DIPLAP, GABSUB, DBN, DCPR, DICAT, SNIT y similares) no tienen SEREMI y se omiten, no es un error de captura. La Materia de «Convenios FT» es la que trae la propia planilla; la de «En trámite» se homologa por palabra clave a las mismas 4 categorías (Propiedad fiscal, Regularización, Mixto, Otro), porque su «MATERIA (referencial)» es texto libre.'],
     ['Mes y trimestre en curso',
@@ -2536,6 +2935,8 @@ legend{padding:0; margin-bottom:0.25rem; font-size:max(11px,0.75rem); font-weigh
   construirFiltroGestion();
   construirFechasGestion();
   construirFiltroMaterias();
+  construirFiltroTipo();
+  iniciarExtras();
   // Pasar sobre un segmento o una fila de la tabla destaca los dos: el anillo
   // y su leyenda se leen como una sola pieza. Sin cursor encima, queda
   // destacado el subtítulo elegido en el filtro (si lo hay).

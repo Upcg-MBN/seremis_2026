@@ -425,7 +425,10 @@
     function pasa(fila) {
       return (fr === -1 || fila.r === fr) && (!fm || fm[fila.materia] === true);
     }
-    var ft = c.ft.filter(pasa);
+    // F.tipos filtra por «Tipo Otorgante». Solo existe
+    // en «Convenios FT»: la hoja «En trámite» no trae ese campo.
+    function pasaTipo(x) { return !f.tipos || !f.tipos.length || f.tipos.indexOf(x.tipoOtorgante) >= 0; }
+    var ft = c.ft.filter(function (x) { return pasa(x) && pasaTipo(x); });
     var tramite = c.tramite.filter(pasa);
     var ftVigentes = ft.filter(function (x) { return x.vigente; });
     var montoVigentes = ftVigentes.reduce(function (a, x) { return a + (x.monto || 0); }, 0);
@@ -437,11 +440,65 @@
       var hit = porEstado.filter(function (p) { return p.estado === e; })[0];
       if (hit) hit.n++; else porEstado.push({ estado: e, n: 1 });
     });
+    // Desgloses para los gráficos de la página.
+    // tipos: orden alfabético fijo, para que el color siga al tipo y no al
+    // tamaño. porRegion: las 16 SEREMIs sin el filtro de región (el gráfico
+    // marca la elegida, como en el resto del panel).
+    var tipos = [];
+    c.ft.forEach(function (x) { if (x.tipoOtorgante && tipos.indexOf(x.tipoOtorgante) < 0) tipos.push(x.tipoOtorgante); });
+    tipos.sort();
+    var porTipo = tipos.map(function (t) {
+      var fs = ftVigentes.filter(function (x) { return x.tipoOtorgante === t; });
+      return { tipo: t, n: fs.length, monto: fs.reduce(function (a, x) { return a + (x.monto || 0); }, 0) };
+    });
+    var porRegion = D.regiones.map(function () { return { n: 0, monto: 0 }; });
+    c.ft.forEach(function (x) {
+      if (x.vigente && (!fm || fm[x.materia] === true) && pasaTipo(x)) { porRegion[x.r].n++; porRegion[x.r].monto += x.monto || 0; }
+    });
+    var limite = null, vencen3m = 0;
+    if (c.corte) {
+      var fines = ftVigentes.map(function (x) { return x.fin; }).filter(Boolean);
+      // «Vencen en los próximos 3 meses»: término hasta el fin del tercer mes
+      // después del del corte (con corte 30-11-2026, hasta el 28-02-2027).
+      var m = +c.corte.slice(5, 7) + 3, ya = +c.corte.slice(0, 4) + (m > 12 ? 1 : 0);
+      m = m > 12 ? m - 12 : m;
+      limite = ya + '-' + (m < 10 ? '0' : '') + m + '-31';
+      vencen3m = fines.filter(function (d) { return d <= limite; }).length;
+    }
     return {
-      corte: c.corte, materias: c.materias,
-      kpi: { vigentes: ftVigentes.length, monto: montoVigentes, tramite: tramite.length, porEstado: porEstado },
-      ft: ft, ftVigentes: ftVigentes, tramite: tramite
+      corte: c.corte, materias: c.materias, tipos: tipos,
+      kpi: { vigentes: ftVigentes.length, monto: montoVigentes, tramite: tramite.length, porEstado: porEstado,
+             vencen3m: vencen3m, limite3m: limite },
+      ft: ft, ftVigentes: ftVigentes, tramite: tramite,
+      porTipo: porTipo, porRegion: porRegion
     };
+  }
+
+  // Serie mensual de Gestión de Bienes para el gráfico
+  // de evolución. Mismos filtros que bienes() (región y trámites); devuelve
+  // ingresados y finalizados de cada mes de f.desde a f.hasta.
+  function bienesSerie(D, f) {
+    var g = D.gestion, ms = g.meses;
+    var i0 = ms.indexOf(f.desde), i1 = ms.indexOf(f.hasta);
+    var fr = f.region == null ? -1 : D.regiones.map(function (x) { return x.codigo; }).indexOf(f.region);
+    var ft = null;
+    if (f.tramites && f.tramites.length) {
+      ft = {};
+      f.tramites.forEach(function (nombre) {
+        var j = g.tramites.map(function (x) { return x.nombre; }).indexOf(nombre);
+        if (j >= 0) ft[j] = true;
+      });
+    }
+    var n = i1 - i0 + 1, ing = new Array(n).fill(0), fin = new Array(n).fill(0);
+    for (var i = 0; i < g.cubo.length; i += 6) {
+      var m = g.cubo[i];
+      if (m < i0 || m > i1) continue;
+      if (fr !== -1 && g.cubo[i + 1] !== fr) continue;
+      if (ft && !ft[g.cubo[i + 2]]) continue;
+      ing[m - i0] += g.cubo[i + 3];
+      fin[m - i0] += g.cubo[i + 4];
+    }
+    return { meses: ms.slice(i0, i1 + 1), ing: ing, fin: fin };
   }
 
   // -------------------------------------------------------- §2.4b gestión DCPR
@@ -495,7 +552,46 @@
   // veces. Con r null suma las 16 SEREMIs; si alguna fila no tiene anterior
   // (fuente sin ese mes el año pasado), la variación del total queda null en
   // vez de una cifra a medias.
-  function regularizacion(D, r) {
+  // Con `rango` ({desde, hasta}) y la serie mensual de «Flujos»
+  // (D.regularizacion.serie), las mismas medidas para cualquier tramo contra
+  // el mismo tramo del año anterior: resoluciones y CBR se suman, casos en
+  // proceso es la foto del último mes. Si falta un mes, la cifra es null.
+  function regularizacionRango(D, r, rango) {
+    var S = D.regularizacion.serie, idx = {};
+    S.meses.forEach(function (k, i) { idx[k] = i; });
+    var regiones = r === null || r === undefined ? S.campos.cbr.map(function (_, i) { return i; }) : [r];
+    function menos12(k) { return (+k.slice(0, 4) - 1) + k.slice(4); }
+    var ms = S.meses.filter(function (k) { return k >= rango.desde && k <= rango.hasta; });
+    var msAnt = ms.map(menos12).filter(function (k) { return k in idx; });
+    // n: cuántos meses tiene que haber; si falta alguno en la serie, null.
+    function suma(campos, meses, n) {
+      if (!meses.length || meses.length !== n) return null;
+      var t = 0;
+      for (var c = 0; c < campos.length; c++) for (var j = 0; j < regiones.length; j++) for (var m = 0; m < meses.length; m++) {
+        var v = S.campos[campos[c]][regiones[j]][idx[meses[m]]];
+        if (v === null) return null;
+        t += v;
+      }
+      return t;
+    }
+    function med(a, b) { return { actual: a, anterior: b, variacion: a !== null && b !== null ? variacion(a, b) : null }; }
+    function flujo(campos) { return med(suma(campos, ms, ms.length), suma(campos, msAnt, ms.length)); }
+    var ultimo = ms[ms.length - 1], ultimoAnt = ultimo && menos12(ultimo);
+    var out = {
+      cbr: flujo(['cbr']),
+      proceso: med(ultimo ? suma(['proceso'], [ultimo], 1) : null, ultimoAnt in idx ? suma(['proceso'], [ultimoAnt], 1) : null),
+      positivas: flujo(['resAPos', 'resBPos', 'resCPos']), negativas: flujo(['resANeg', 'resBNeg', 'resCNeg'])
+    };
+    ['A', 'B', 'C'].forEach(function (t) {
+      out['res' + t] = flujo(['res' + t + 'Pos', 'res' + t + 'Neg']);
+      out['res' + t + 'Pos'] = flujo(['res' + t + 'Pos']);
+      out['res' + t + 'Neg'] = flujo(['res' + t + 'Neg']);
+    });
+    return out;
+  }
+
+  function regularizacion(D, r, rango) {
+    if (rango && D.regularizacion.serie) return regularizacionRango(D, r, rango);
     var filas = D.regularizacion.filas;
     var todas = r === null || r === undefined;
     function medida(campo) {
@@ -524,7 +620,7 @@
   // a la fecha, sin comparar con el año anterior: la dotación es una foto
   // actual y dividir el año pasado por ella no tendría sentido. Sin abogados
   // registrados la razón es null, nunca 0 ni Infinity.
-  function eficiencia(D, r) {
+  function eficiencia(D, r, rango) {
     var filas = D.regularizacion.filas;
     var todas = r === null || r === undefined;
     var abogados = 0, tipo = { A: 0, B: 0, C: 0 };
@@ -533,6 +629,10 @@
       abogados += f.abogados;
       tipo.A += f.resA.actual; tipo.B += f.resB.actual; tipo.C += f.resC.actual;
     });
+    if (rango && D.regularizacion.serie) {   // Resoluciones del tramo elegido
+      var g = regularizacionRango(D, r, rango);
+      tipo = { A: g.resA.actual || 0, B: g.resB.actual || 0, C: g.resC.actual || 0 };
+    }
     function razon(n) { return abogados > 0 ? n / abogados : null; }
     var total = tipo.A + tipo.B + tipo.C;
     return {
@@ -715,7 +815,7 @@
     cdc: cdc, estadoCumpl: estadoCumpl, oficios: oficios, catastro: catastro,
     oficiosMatriz: oficiosMatriz, oficiosPuntos: oficiosPuntos, oficiosRitmo: oficiosRitmo,
     alertaEspera: alertaEspera,
-    participacion: participacion, bienes: bienes, dcpr: dcpr, terreno: terreno,
+    participacion: participacion, bienes: bienes, bienesSerie: bienesSerie, dcpr: dcpr, terreno: terreno,
     presupuestoSeremi: presupuestoSeremi, presupuestoRegiones: presupuestoRegiones,
     regularizacion: regularizacion, eficiencia: eficiencia, convenios: convenios,
     semaforo: semaforo, alertas: alertas, cortes: cortes
