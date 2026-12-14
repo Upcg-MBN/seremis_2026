@@ -100,6 +100,24 @@ button{font:inherit; color:inherit}
 .chip select{appearance:none; -webkit-appearance:none; border:0; background:transparent; font:inherit; color:inherit;
   flex:1; width:0; min-width:0; height:100%; padding:0 1.875rem 0 0; cursor:pointer; outline:none; text-overflow:ellipsis}
 .chip-flecha{position:absolute; right:0.75rem; pointer-events:none; color:var(--gris-50)}
+/* La lista abierta de los <select> (SEREMI, Suministros, Subtítulo) con el
+   mismo aspecto que la de los combos propios (.ges-combo-lista): ancho de la
+   caja entera, esquinas, sombra, letra y relleno del sistema de diseño. Solo
+   donde el navegador deja darle estilo (select personalizable, Chrome y Edge
+   135+); en los demás sigue la lista nativa, que funciona igual. */
+@supports (appearance: base-select) {
+  .chip{anchor-name:--chip; anchor-scope:--chip}
+  .chip select,.chip select::picker(select){appearance:base-select}
+  .chip select{display:flex; align-items:center}
+  .chip select::picker-icon{display:none}
+  .chip select::picker(select){position-anchor:--chip; top:calc(anchor(bottom) + 0.25rem); left:anchor(left); width:anchor-size(width);
+    position-try-fallbacks:flip-block; margin:0; box-sizing:border-box; max-height:70vh; padding:0.5rem;
+    background:var(--blanco-base); color:var(--negro-text); border:1px solid var(--gris-20); border-radius:var(--radius-m); box-shadow:var(--elevation-03)}
+  .chip option{padding:0.5rem 0.375rem; border-radius:var(--radius-s); font-size:0.9375rem; cursor:pointer}
+  .chip option::checkmark{display:none}
+  .chip option:hover,.chip option:focus-visible{background:var(--gris-5); outline:none}
+  .chip option:checked{color:var(--primario-darken-1); font-weight:700}
+}
 .enlace{display:flex; align-items:center; gap:0.5rem; padding:0.75rem 1rem; border:0; border-radius:var(--radius-s);
   background:none; font-size:1rem; color:var(--primario-darken-1); cursor:pointer}
 .enlace:hover{color:var(--primario-darken-2); background:var(--secundario-base)}
