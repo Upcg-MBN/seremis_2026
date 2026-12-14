@@ -108,12 +108,15 @@ button{font:inherit; color:inherit}
 @supports (appearance: base-select) {
   .chip{anchor-name:--chip; anchor-scope:--chip}
   .chip select,.chip select::picker(select){appearance:base-select}
-  .chip select{display:flex; align-items:center}
+  /* Una sola línea: aquí text-overflow no actúa, así que el nombre largo se
+     desvanece justo antes de la flecha. */
+  .chip select{display:block; align-content:center; white-space:nowrap; overflow:hidden;
+    mask-image:linear-gradient(to left, transparent 1.125rem, #000 1.625rem)}
   .chip select::picker-icon{display:none}
   .chip select::picker(select){position-anchor:--chip; top:calc(anchor(bottom) + 0.25rem); left:anchor(left); width:anchor-size(width);
     position-try-fallbacks:flip-block; margin:0; box-sizing:border-box; max-height:70vh; padding:0.5rem;
     background:var(--blanco-base); color:var(--negro-text); border:1px solid var(--gris-20); border-radius:var(--radius-m); box-shadow:var(--elevation-03)}
-  .chip option{padding:0.5rem 0.375rem; border-radius:var(--radius-s); font-size:0.9375rem; cursor:pointer}
+  .chip option{white-space:normal; padding:0.5rem 0.375rem; border-radius:var(--radius-s); font-size:0.9375rem; cursor:pointer}
   .chip option::checkmark{display:none}
   .chip option:hover,.chip option:focus-visible{background:var(--gris-5); outline:none}
   .chip option:checked{color:var(--primario-darken-1); font-weight:700}
